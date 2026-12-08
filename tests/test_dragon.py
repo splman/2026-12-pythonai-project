@@ -30,8 +30,34 @@ class DragonTestCase(unittest.TestCase):
         self.assertIsInstance(dragon, Dragon)
         self.assertEqual(dragon.name, "Wawelski")
 
+    def test_create_dragon_without_name_raises_error(self) -> None:
+        """Creating a dragon without a name raises an error.
 
-@given(name=st.text())
+        Example:
+            >>> try:
+            ...     Dragon()
+            ... except ValueError as error:
+            ...     str(error)
+            'Dragon name is required'
+        """
+        with self.assertRaisesRegex(ValueError, "Dragon name is required"):
+            Dragon()
+
+    def test_create_dragon_with_blank_name_raises_error(self) -> None:
+        """Creating a dragon with a blank name raises an error.
+
+        Example:
+            >>> try:
+            ...     Dragon("   ")
+            ... except ValueError as error:
+            ...     str(error)
+            'Dragon name is required'
+        """
+        with self.assertRaisesRegex(ValueError, "Dragon name is required"):
+            Dragon("   ")
+
+
+@given(name=st.text().filter(lambda value: bool(value.strip())))
 def test_dragon_preserves_name(name: str) -> None:
     """Verify that Dragon preserves every text name exactly.
 

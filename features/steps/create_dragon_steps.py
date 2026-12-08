@@ -63,3 +63,37 @@ def step_dragon_name(context: object) -> None:
         >>> step_dragon_name(context)
     """
     assert context.dragon.name == "Wawelski"
+
+
+@when("Dragon is created without name")
+def step_create_dragon_without_name(context: object) -> None:
+    """Attempt to create a dragon without a name.
+
+    :param context: Behave scenario context.
+    :return: None.
+
+    Example:
+        >>> context = type("Context", (), {})()
+        >>> step_create_dragon_without_name(context)
+        >>> str(context.error)
+        'Dragon name is required'
+    """
+    try:
+        context.dragon = Dragon()
+    except ValueError as error:
+        context.error = error
+
+
+@then('Raise an error with message "Dragon name is required"')
+def step_raise_error_with_message(context: object) -> None:
+    """Verify the missing-name error and message.
+
+    :param context: Behave scenario context.
+    :return: None.
+
+    Example:
+        >>> context = type("Context", (), {"error": ValueError("Dragon name is required")})()
+        >>> step_raise_error_with_message(context)
+    """
+    assert isinstance(context.error, ValueError)
+    assert str(context.error) == "Dragon name is required"
