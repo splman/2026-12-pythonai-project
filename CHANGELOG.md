@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added default and custom initial dragon positions.
 - Added random initial dragon health between 50 and 100, inclusive.
 - Added the `Dragon` model with a name.
 - Added validation requiring a dragon name.

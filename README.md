@@ -16,6 +16,18 @@ True
 Each dragon receives a randomly generated integer `health` value between
 50 and 100, inclusive, when created.
 
+Dragons start at position `(0, 0)` by default, corresponding to the
+top-left corner of the screen. Initial coordinates can also be specified:
+
+```pycon
+>>> dragon = Dragon("Wawelski")
+>>> (dragon.x, dragon.y)
+(0, 0)
+>>> dragon = Dragon("Wawelski", x=50, y=100)
+>>> (dragon.x, dragon.y)
+(50, 100)
+```
+
 Creating a dragon without a name raises an error:
 
 ```pycon
