@@ -9,9 +9,16 @@ The project provides a `Dragon` domain model.
 >>> dragon = Dragon("Wawelski")
 >>> dragon.name
 'Wawelski'
+>>> 50 <= dragon.health <= 100
+True
+```
+
+Each dragon receives a randomly generated integer `health` value between
+50 and 100, inclusive, when created.
 
 Creating a dragon without a name raises an error:
 
+```pycon
 >>> Dragon()
 Traceback (most recent call last):
 ValueError: Dragon name is required

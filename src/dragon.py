@@ -1,5 +1,7 @@
 """Dragon domain model."""
 
+import random
+
 
 class Dragon:
     """Represent a dragon.
@@ -11,6 +13,8 @@ class Dragon:
         >>> dragon = Dragon("Wawelski")
         >>> dragon.name
         'Wawelski'
+        >>> 50 <= dragon.health <= 100
+        True
         >>> Dragon()
         Traceback (most recent call last):
         ValueError: Dragon name is required
@@ -31,3 +35,4 @@ class Dragon:
             raise ValueError("Dragon name is required")
 
         self.name = name
+        self.health: int = random.randint(50, 100)
