@@ -2,6 +2,19 @@
 
 The project provides a `Dragon` domain model.
 
+## Development setup
+
+The project metadata, Python requirement, and development dependencies are
+declared in `pyproject.toml`. Install the project and its development tools
+from the repository root with:
+
+```powershell
+python -m pip install -e ".[dev]"
+```
+
+`requirements-dev.txt` provides the equivalent installation for scripts and
+CI workflows.
+
 ## Usage
 
 ```pycon

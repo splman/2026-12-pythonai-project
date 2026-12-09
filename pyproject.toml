@@ -1,2 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dragon-project"
+version = "0.1.0"
+description = "A simple Dragon domain model and demonstration."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "behave",
+    "hypothesis",
+    "pylint",
+]
+
+[tool.setuptools]
+packages = ["src"]
+
 [tool.pylint.format]
 max-line-length = 79

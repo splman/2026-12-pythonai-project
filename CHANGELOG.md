@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added Python package metadata, setuptools configuration, and a `dev` extra
+  to `pyproject.toml`.
 - Added a manually triggered GitHub Actions workflow for the test suites.
 - Added Behave and Hypothesis to development dependencies.
 - Added `main.py` to create and display the Wawelski dragon.
