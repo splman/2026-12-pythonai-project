@@ -1,0 +1,27 @@
+# 0004: Dragon position retrieval
+
+## Status
+
+Accepted
+
+## Context
+
+Gameplay code needs to read a dragon's current position in a consistent,
+human-readable format.
+
+## Decision
+
+Expose `Dragon.get_position()`, which returns the current `x` and `y`
+coordinates in the exact tuple format `(<x>, <y>)`.
+
+```pycon
+>>> from src.dragon import Dragon
+>>> dragon = Dragon("Wawelski", x=1, y=2)
+>>> dragon.get_position()
+'(1, 2)'
+```
+
+## Consequences
+
+Callers receive a string rather than a tuple because this method is intended
+for presentation. Coordinate attributes remain publicly readable and mutable.
