@@ -3,6 +3,7 @@
 import unittest
 from contextlib import redirect_stdout
 from io import StringIO
+from unittest.mock import patch
 
 from main import main
 
@@ -10,7 +11,13 @@ from main import main
 class MainTestCase(unittest.TestCase):
     def test_demo_prints_expected_dragon_and_positions(self):
         output = StringIO()
-        with redirect_stdout(output):
+        with patch(
+            "src.dragon.random.randint", side_effect=[75, 12]
+        ), redirect_stdout(output):
             status = main()
         self.assertEqual(status, 0)
-        self.assertEqual(output.getvalue(), "Wawelski\n(50, 100)\n(10, 20)\n")
+        self.assertEqual(
+            output.getvalue(),
+            "Wawelski\n(50, 100)\n(10, 20)\n(0, 40)\n"
+            "(5, 40)\n(20, 35)\n(20, 40)\nDamage: 12\n",
+        )

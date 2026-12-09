@@ -32,18 +32,37 @@ Run the application entry point to create the Wawelski dragon at `(50, 100)`,
 move it to `(10, 20)`, and display both positions:
 
 ```pycon
+>>> from unittest.mock import patch
 >>> from main import main
 >>>
 >>>
->>> main()
+>>> with patch("src.dragon.random.randint", side_effect=[75, 12]):
+...     main()
 Wawelski
 (50, 100)
 (10, 20)
+(0, 40)
+(5, 40)
+(20, 35)
+(20, 40)
+Damage: 12
 0
 ```
 
 Each dragon receives a randomly generated integer `health` value between
 50 and 100, inclusive, when created.
+
+Dragons can deal a random integer amount of damage from 5 to 20, inclusive:
+
+```pycon
+>>> from unittest.mock import patch
+>>> from src.dragon import Dragon
+>>>
+>>>
+>>> with patch("src.dragon.random.randint", side_effect=[75, 12]):
+...     Dragon("Wawelski").deal_damage()
+12
+```
 
 Dragons start at position `(0, 0)` by default, corresponding to the
 top-left corner of the screen. Initial coordinates can also be specified:

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Added random dragon damage between 5 and 20 and included the complete
+  movement and damage use case in the demo.
+
+- Updated the demo to move Wawelski left by 10 and down by 20.
+
 - Added directional dragon movement for right, left, up, and down distances.
 
 - Aligned project instructions, test discovery, doctest coverage, and CI

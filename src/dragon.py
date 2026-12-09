@@ -184,3 +184,14 @@ class Dragon:
             '(10, 16)'
         """
         self.position.y -= distance
+
+    def deal_damage(self) -> int:
+        """Return a random damage value between 5 and 20, inclusive.
+
+        Example:
+            >>> from unittest.mock import patch
+            >>> with patch("src.dragon.random.randint", side_effect=[75, 12]):
+            ...     Dragon("Wawelski").deal_damage()
+            12
+        """
+        return random.randint(5, 20)

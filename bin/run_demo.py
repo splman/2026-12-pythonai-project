@@ -6,11 +6,11 @@ from pathlib import Path
 ROOT_DIRECTORY = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIRECTORY))
 
-from src.dragon import Dragon  # pylint: disable=wrong-import-position
+from main import main as run_application  # pylint: disable=wrong-import-position
 
 
 def main() -> int:
-    """Create and print the Wawelski dragon.
+    """Run the complete Wawelski dragon use case.
 
     :return: Process exit code.
 
@@ -18,9 +18,7 @@ def main() -> int:
         >>> callable(main)
         True
     """
-    dragon = Dragon("Wawelski")
-    print(dragon.name)
-    return 0
+    return run_application()
 
 
 if __name__ == "__main__":
