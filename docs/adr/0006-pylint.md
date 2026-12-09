@@ -17,6 +17,8 @@ active Python interpreter and returns Pylint's exit status.
 
 ```pycon
 >>> from bin.run_pylint import main
+>>>
+>>>
 >>> callable(main)
 True
 ```

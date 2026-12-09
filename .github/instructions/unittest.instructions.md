@@ -15,7 +15,7 @@ applyTo: "tests/unit/**/*.py"
   `TestCase` methods.
 - Keep unit tests in `tests/`; do not duplicate usage examples that belong in
   doctests.
-- Cover each new functionality with unit, doctest, Behave, and property-based
-  tests.
+- Cover each new behavior with unit, doctest, Behave, and property-based tests
+  where each test type provides meaningful coverage.
 - Run all test suites with `bin/run_tests.bat` on Windows or
   `python bin/run_tests.py` on other platforms.

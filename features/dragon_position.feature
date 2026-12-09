@@ -1,5 +1,9 @@
 Feature: Dragon position
 
+  Scenario: Position stores its initial coordinates
+    Given Position is created with x=3 y=4
+    Then Position coordinates are x=3 y=4
+
   Scenario: Dragon can be set at any position
     Given Dragon is created with name "Wawelski"
      When Sets position x=1 y=2

@@ -16,9 +16,13 @@ Use setuptools as the PEP 517 build backend. Declare the `dragon-project`
 package metadata and Python 3.10 minimum in `pyproject.toml`, and define
 development tools in the `dev` optional dependency group. Keep
 `requirements-dev.txt` as a convenient entry point that installs this group.
+This ADR records the original decision; the current supported Python version
+is defined by `.python-version` and `requires-python` in `pyproject.toml`.
 
 ```pycon
 >>> from pathlib import Path
+>>>
+>>>
 >>> Path("pyproject.toml").is_file()
 True
 ```

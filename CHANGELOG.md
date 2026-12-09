@@ -2,12 +2,15 @@
 
 ## Unreleased
 
+- Aligned project instructions, test discovery, doctest coverage, and CI
+  Python version with the repository's current configuration.
 - Added Python package metadata, setuptools configuration, and a `dev` extra
   to `pyproject.toml`.
 - Added a manually triggered GitHub Actions workflow for the test suites.
 - Added an API for setting both dragon coordinates after creation.
 - Changed dragon creation to accept a `Position` object as an argument.
-- Updated the demo to initialize Wawelski at `(50, 100)` and move it to `(10, 20)`.
+- Updated the demo to initialize Wawelski at `(50, 100)` and move it to
+  `(10, 20)`.
 - Added Behave and Hypothesis to development dependencies.
 - Added `main.py` to create and display the Wawelski dragon.
 - Added Pylint configuration, development dependency, and standalone launcher.

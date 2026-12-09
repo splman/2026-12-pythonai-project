@@ -18,6 +18,8 @@ are imposed.
 ```pycon
 >>> from src.dragon import Dragon
 >>> from src.position import Position
+>>>
+>>>
 >>> dragon = Dragon("Wawelski", Position(50, 100))
 >>> (dragon.x, dragon.y)
 (50, 100)

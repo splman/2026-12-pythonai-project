@@ -19,6 +19,8 @@ CI workflows.
 
 ```pycon
 >>> from src.dragon import Dragon
+>>>
+>>>
 >>> dragon = Dragon("Wawelski")
 >>> dragon.name
 'Wawelski'
@@ -31,6 +33,8 @@ move it to `(10, 20)`, and display both positions:
 
 ```pycon
 >>> from main import main
+>>>
+>>>
 >>> main()
 Wawelski
 (50, 100)
@@ -49,6 +53,8 @@ top-left corner of the screen. Initial coordinates can also be specified:
 >>> (dragon.x, dragon.y)
 (0, 0)
 >>> from src.position import Position
+>>>
+>>>
 >>> dragon = Dragon("Wawelski", Position(50, 100))
 >>> (dragon.x, dragon.y)
 (50, 100)
@@ -79,6 +85,7 @@ Creating a dragon without a name raises an error:
 ```pycon
 >>> Dragon()
 Traceback (most recent call last):
+...
 ValueError: Dragon name is required
 ```
 
@@ -90,7 +97,7 @@ Run the demo with the Windows launcher:
 .\bin\run_demo.bat
 ```
 
-Run unittest, doctest, and Behave suites with:
+Run unit, source and Markdown doctests, Hypothesis, and Behave suites with:
 
 ```powershell
 .\bin\run_tests.bat

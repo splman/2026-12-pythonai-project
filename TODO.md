@@ -1,4 +1,5 @@
-- sktypty w bin nie powinny umożiwiać uruchomienia bez venv się zaczynać od  if [ -x ...]
+- sktypty w bin nie powinny umożiwiać uruchomienia bez venv się zaczynać od
+  if [ -x ...]
 - kod w bin/run powin byc pythonowy i powinnismy go odpalac z bazh
 - adr napisz uzasadnienei dla decyzji unittest vs pytest i dlaczego wybraliśmy
 - asr naisz uzassdnienie dla dezyji doctest behave i hypotetys i dlaczego

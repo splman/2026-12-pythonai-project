@@ -17,6 +17,8 @@ coordinates in the exact tuple format `(<x>, <y>)`.
 ```pycon
 >>> from src.dragon import Dragon
 >>> from src.position import Position
+>>>
+>>>
 >>> dragon = Dragon("Wawelski", Position(1, 2))
 >>> dragon.get_position()
 '(1, 2)'

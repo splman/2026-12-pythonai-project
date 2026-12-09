@@ -15,6 +15,8 @@ valid dragon is created and store it in the public `health` attribute.
 
 ```pycon
 >>> from src.dragon import Dragon
+>>>
+>>>
 >>> dragon = Dragon("Wawelski")
 >>> 50 <= dragon.health <= 100
 True
