@@ -13,6 +13,18 @@ The project provides a `Dragon` domain model.
 True
 ```
 
+Run the application entry point to create the Wawelski dragon at `(0, 0)`,
+move it to `(1, 1)`, and display both positions:
+
+```pycon
+>>> from main import main
+>>> main()
+Wawelski
+(0, 0)
+(1, 1)
+0
+```
+
 Each dragon receives a randomly generated integer `health` value between
 50 and 100, inclusive, when created.
 

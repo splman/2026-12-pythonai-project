@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added `main.py` to create and display the Wawelski dragon.
+- Updated the main demo to show the dragon moving from `(0, 0)` to `(1, 1)`.
 - Added Pylint configuration, development dependency, and standalone launcher.
 - Composed dragons with a position object while preserving coordinate access.
 - Added retrieval of a dragon's current position as a formatted tuple string.
