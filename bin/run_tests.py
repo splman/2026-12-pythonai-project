@@ -37,7 +37,10 @@ def main() -> int:
     """
     commands = [
         [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"],
-        [sys.executable, "-m", "doctest", "src/dragon.py", "src/__init__.py"],
+        [
+            sys.executable, "-m", "doctest", "src/dragon.py",
+            "src/position.py", "src/__init__.py",
+        ],
         [sys.executable, "-m", "behave"],
     ]
 

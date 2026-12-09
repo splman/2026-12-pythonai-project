@@ -2,6 +2,8 @@
 
 import random
 
+from src.position import Position
+
 
 class Dragon:
     """Represent a dragon.
@@ -47,8 +49,51 @@ class Dragon:
 
         self.name = name
         self.health: int = random.randint(50, 100)
-        self.x: float = x
-        self.y: float = y
+        self.position: Position = Position(x, y)
+
+    @property
+    def x(self) -> float:
+        """Return the horizontal coordinate of the composed position.
+
+        Example:
+            >>> Dragon("Wawelski", x=1).x
+            1
+        """
+        return self.position.x
+
+    @x.setter
+    def x(self, value: float) -> None:
+        """Update the horizontal coordinate of the composed position.
+
+        Example:
+            >>> dragon = Dragon("Wawelski")
+            >>> dragon.x = 1
+            >>> dragon.position.x
+            1
+        """
+        self.position.x = value
+
+    @property
+    def y(self) -> float:
+        """Return the vertical coordinate of the composed position.
+
+        Example:
+            >>> Dragon("Wawelski", y=2).y
+            2
+        """
+        return self.position.y
+
+    @y.setter
+    def y(self, value: float) -> None:
+        """Update the vertical coordinate of the composed position.
+
+        Example:
+            >>> dragon = Dragon("Wawelski")
+            >>> dragon.y = 2
+            >>> dragon.position.y
+            2
+        """
+        self.position.y = value
 
     def get_position(self) -> str:
         """Return the dragon's current position.
@@ -60,4 +105,4 @@ class Dragon:
             >>> dragon.get_position()
             '(1, 2)'
         """
-        return f"({self.x}, {self.y})"
+        return str(self.position)

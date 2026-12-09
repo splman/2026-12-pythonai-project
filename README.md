@@ -30,6 +30,16 @@ top-left corner of the screen. Initial coordinates can also be specified:
 '(50, 100)'
 ```
 
+The dragon owns a `Position` object. The existing `x` and `y` attributes
+remain available and stay synchronized with that object:
+
+```pycon
+>>> dragon.position.x = 1
+>>> dragon.y = 2
+>>> dragon.get_position()
+'(1, 2)'
+```
+
 Creating a dragon without a name raises an error:
 
 ```pycon
@@ -51,3 +61,21 @@ Run unittest, doctest, and Behave suites with:
 ```powershell
 .\bin\run_tests.bat
 ```
+
+## Static analysis
+
+Install Pylint in the project's virtual environment:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+```
+
+Run Pylint independently of the test suite:
+
+```powershell
+.\bin\run_pylint.bat
+```
+
+On other platforms, run `python bin/run_pylint.py` with the virtual
+environment activated. The launcher checks `src`, `bin`, `tests`, and
+`features/steps` and returns Pylint's exit status.

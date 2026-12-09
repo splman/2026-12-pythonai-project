@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added Pylint configuration, development dependency, and standalone launcher.
+- Composed dragons with a position object while preserving coordinate access.
 - Added retrieval of a dragon's current position as a formatted tuple string.
 - Added default and custom initial dragon positions.
 - Added random initial dragon health between 50 and 100, inclusive.
