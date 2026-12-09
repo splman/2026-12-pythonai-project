@@ -84,3 +84,69 @@ class DragonPositionCompositionPropertyTestCase(unittest.TestCase):
         dragon.position.y = y
         self.assertEqual((dragon.position.x, dragon.y), (x, y))
         self.assertEqual(dragon.get_position(), f"({x}, {y})")
+
+
+class DragonMovementTestCase(unittest.TestCase):
+
+    def test_move_right_updates_only_x(self):
+        dragon = Dragon("Wawelski", Position(10, 20))
+        dragon.move_right(1)
+        self.assertEqual((dragon.x, dragon.y), (11, 20))
+
+    def test_move_left_updates_only_x(self):
+        dragon = Dragon("Wawelski", Position(10, 20))
+        dragon.move_left(1)
+        self.assertEqual((dragon.x, dragon.y), (9, 20))
+
+    def test_move_down_updates_only_y(self):
+        dragon = Dragon("Wawelski", Position(10, 20))
+        dragon.move_down(1)
+        self.assertEqual((dragon.x, dragon.y), (10, 21))
+
+    def test_move_up_updates_only_y(self):
+        dragon = Dragon("Wawelski", Position(10, 20))
+        dragon.move_up(1)
+        self.assertEqual((dragon.x, dragon.y), (10, 19))
+
+    def test_move_horizontally_combines_left_and_right(self):
+        dragon = Dragon("Wawelski", Position(10, 20))
+        dragon.move_right(1)
+        dragon.move_left(2)
+        self.assertEqual((dragon.x, dragon.y), (9, 20))
+
+    def test_move_vertically_combines_down_and_up(self):
+        dragon = Dragon("Wawelski", Position(10, 20))
+        dragon.move_down(1)
+        dragon.move_up(2)
+        self.assertEqual((dragon.x, dragon.y), (10, 19))
+
+    def test_move_omnidirectionally_combines_all_directions(self):
+        dragon = Dragon("Wawelski", Position(10, 20))
+        dragon.move_right(1)
+        dragon.move_left(2)
+        dragon.move_down(3)
+        dragon.move_up(4)
+        self.assertEqual((dragon.x, dragon.y), (9, 19))
+
+    @given(
+        right=st.integers(),
+        left=st.integers(),
+        down=st.integers(),
+        up=st.integers(),
+    )
+    def test_movement_preserves_coordinate_invariants(
+        self,
+        right: int,
+        left: int,
+        down: int,
+        up: int,
+    ):
+        dragon = Dragon("Wawelski", Position(10, 20))
+        dragon.move_right(right)
+        dragon.move_left(left)
+        dragon.move_down(down)
+        dragon.move_up(up)
+        self.assertEqual(
+            (dragon.x, dragon.y),
+            (10 + right - left, 20 + down - up),
+        )

@@ -38,3 +38,64 @@ Feature: Dragon position
       And Position y is 4
      When Gets position
      Then Result is exactly "(3, 4)"
+
+  Scenario: Dragon moves right
+    Given Dragon is created with name "Wawelski"
+      And Position x is 10
+      And Position y is 20
+     When Changes position right by 1
+     Then Position x is 11
+      And Position y is 20
+
+  Scenario: Dragon moves left
+    Given Dragon is created with name "Wawelski"
+      And Position x is 10
+      And Position y is 20
+     When Changes position left by 1
+     Then Position x is 9
+      And Position y is 20
+
+  Scenario: Dragon moves down
+    Given Dragon is created with name "Wawelski"
+      And Position x is 10
+      And Position y is 20
+     When Changes position down by 1
+     Then Position x is 10
+      And Position y is 21
+
+  Scenario: Dragon moves up
+    Given Dragon is created with name "Wawelski"
+      And Position x is 10
+      And Position y is 20
+     When Changes position up by 1
+     Then Position x is 10
+      And Position y is 19
+
+  Scenario: Dragon moves horizontal
+    Given Dragon is created with name "Wawelski"
+      And Position x is 10
+      And Position y is 20
+     When Changes position right by 1
+      And Changes position left by 2
+     Then Position x is 9
+      And Position y is 20
+
+  Scenario: Dragon moves vertical
+    Given Dragon is created with name "Wawelski"
+      And Position x is 10
+      And Position y is 20
+     When Changes position down by 1
+      And Changes position up by 2
+     Then Position x is 10
+      And Position y is 19
+
+  Scenario: Dragon moves omnidirectional
+    Given Dragon is created with name "Wawelski"
+      And Position x is 10
+      And Position y is 20
+     When Changes position right by 1
+      And Changes position left by 2
+      And Changes position down by 3
+      And Changes position up by 4
+     Then Position x is 9
+      And Position y is 19

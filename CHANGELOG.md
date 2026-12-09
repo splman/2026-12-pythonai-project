@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added directional dragon movement for right, left, up, and down distances.
+
 - Aligned project instructions, test discovery, doctest coverage, and CI
   Python version with the repository's current configuration.
 - Added Python package metadata, setuptools configuration, and a `dev` extra

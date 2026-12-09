@@ -61,3 +61,23 @@ def step_position_x(context: Context, x: int) -> None:
 @then("Position y is {y:d}")
 def step_position_y(context: Context, y: int) -> None:
     assert context.dragon.y == y
+
+
+@when("Changes position right by {distance:d}")
+def step_move_right(context: Context, distance: int) -> None:
+    context.dragon.move_right(distance)
+
+
+@when("Changes position left by {distance:d}")
+def step_move_left(context: Context, distance: int) -> None:
+    context.dragon.move_left(distance)
+
+
+@when("Changes position down by {distance:d}")
+def step_move_down(context: Context, distance: int) -> None:
+    context.dragon.move_down(distance)
+
+
+@when("Changes position up by {distance:d}")
+def step_move_up(context: Context, distance: int) -> None:
+    context.dragon.move_up(distance)

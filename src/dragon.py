@@ -128,3 +128,59 @@ class Dragon:
         """
         self.position.x = x
         self.position.y = y
+
+    def move_right(self, distance: float) -> None:
+        """Move the dragon right by a distance.
+
+        :param distance: Distance to add to the horizontal coordinate.
+        :return: None.
+
+        Example:
+            >>> dragon = Dragon("Wawelski", Position(10, 20))
+            >>> dragon.move_right(1)
+            >>> dragon.get_position()
+            '(11, 20)'
+        """
+        self.position.x += distance
+
+    def move_left(self, distance: float) -> None:
+        """Move the dragon left by a distance.
+
+        :param distance: Distance to subtract from the horizontal coordinate.
+        :return: None.
+
+        Example:
+            >>> dragon = Dragon("Wawelski", Position(10, 20))
+            >>> dragon.move_left(2)
+            >>> dragon.get_position()
+            '(8, 20)'
+        """
+        self.position.x -= distance
+
+    def move_down(self, distance: float) -> None:
+        """Move the dragon down by a distance.
+
+        :param distance: Distance to add to the vertical coordinate.
+        :return: None.
+
+        Example:
+            >>> dragon = Dragon("Wawelski", Position(10, 20))
+            >>> dragon.move_down(3)
+            >>> dragon.get_position()
+            '(10, 23)'
+        """
+        self.position.y += distance
+
+    def move_up(self, distance: float) -> None:
+        """Move the dragon up by a distance.
+
+        :param distance: Distance to subtract from the vertical coordinate.
+        :return: None.
+
+        Example:
+            >>> dragon = Dragon("Wawelski", Position(10, 20))
+            >>> dragon.move_up(4)
+            >>> dragon.get_position()
+            '(10, 16)'
+        """
+        self.position.y -= distance

@@ -70,6 +70,20 @@ Set both coordinates at once with `set_position`:
 '(10, 20)'
 ```
 
+Move the dragon in any of the four directions:
+
+```pycon
+>>> dragon = Dragon("Wawelski", Position(10, 20))
+>>>
+>>>
+>>> dragon.move_right(15)
+>>> dragon.move_up(5)
+>>> dragon.move_left(10)
+>>> dragon.move_down(20)
+>>> dragon.get_position()
+'(15, 35)'
+```
+
 The dragon owns a `Position` object. The existing `x` and `y` attributes
 remain available and stay synchronized with that object:
 
