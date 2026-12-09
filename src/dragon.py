@@ -49,3 +49,15 @@ class Dragon:
         self.health: int = random.randint(50, 100)
         self.x: float = x
         self.y: float = y
+
+    def get_position(self) -> str:
+        """Return the dragon's current position.
+
+        :return: Position formatted as a tuple string.
+
+        Example:
+            >>> dragon = Dragon("Wawelski", x=1, y=2)
+            >>> dragon.get_position()
+            '(1, 2)'
+        """
+        return f"({self.x}, {self.y})"

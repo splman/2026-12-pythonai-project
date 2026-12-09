@@ -26,6 +26,8 @@ top-left corner of the screen. Initial coordinates can also be specified:
 >>> dragon = Dragon("Wawelski", x=50, y=100)
 >>> (dragon.x, dragon.y)
 (50, 100)
+>>> dragon.get_position()
+'(50, 100)'
 ```
 
 Creating a dragon without a name raises an error:
