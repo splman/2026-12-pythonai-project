@@ -74,6 +74,9 @@ Run unittest, doctest, and Behave suites with:
 .\bin\run_tests.bat
 ```
 
+The same test suites can be run manually in GitHub Actions. Open the
+repository's **Actions** tab, select **Tests**, and choose **Run workflow**.
+
 ## Static analysis
 
 Install Pylint in the project's virtual environment:

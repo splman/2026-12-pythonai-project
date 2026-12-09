@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added a manually triggered GitHub Actions workflow for the test suites.
+- Added Behave and Hypothesis to development dependencies.
 - Added `main.py` to create and display the Wawelski dragon.
 - Updated the main demo to show the dragon moving from `(0, 0)` to `(1, 1)`.
 - Added Pylint configuration, development dependency, and standalone launcher.
