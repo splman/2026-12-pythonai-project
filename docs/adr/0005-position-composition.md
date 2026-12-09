@@ -16,7 +16,8 @@ delegate to that object, and `get_position()` delegates formatting to it.
 
 ```pycon
 >>> from src.dragon import Dragon
->>> dragon = Dragon("Wawelski", x=1, y=2)
+>>> from src.position import Position
+>>> dragon = Dragon("Wawelski", Position(1, 2))
 >>> dragon.position.x = 3
 >>> dragon.x
 3

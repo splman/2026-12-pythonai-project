@@ -92,7 +92,11 @@ def step_raise_error_with_message(context: object) -> None:
     :return: None.
 
     Example:
-        >>> context = type("Context", (), {"error": ValueError("Dragon name is required")})()
+        >>> context = type(
+        ...     "Context",
+        ...     (),
+        ...     {"error": ValueError("Dragon name is required")},
+        ... )()
         >>> step_raise_error_with_message(context)
     """
     assert isinstance(context.error, ValueError)

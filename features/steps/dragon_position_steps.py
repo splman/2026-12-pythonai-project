@@ -4,6 +4,7 @@ from behave import given, then, when
 from behave.runner import Context
 
 from src.dragon import Dragon
+from src.position import Position
 
 
 @given('Dragon is created with name "Wawelski"')
@@ -54,13 +55,27 @@ def step_get_position(context: Context) -> None:
 
     Example:
         >>> from types import SimpleNamespace
-        >>> dragon = Dragon("Wawelski", x=1, y=2)
+        >>> dragon = Dragon("Wawelski", Position(1, 2))
         >>> context = SimpleNamespace(dragon=dragon)
         >>> step_get_position(context)
         >>> context.result
         '(1, 2)'
     """
     context.result = context.dragon.get_position()
+
+
+@when("Sets position x={x:d} y={y:d}")
+def step_set_position(context: Context, x: int, y: int) -> None:
+    """Set both coordinates on the dragon.
+
+    Example:
+        >>> from types import SimpleNamespace
+        >>> context = SimpleNamespace(dragon=Dragon("Wawelski"))
+        >>> step_set_position(context, 10, 20)
+        >>> context.dragon.get_position()
+        '(10, 20)'
+    """
+    context.dragon.set_position(x, y)
 
 
 @when("The position object's coordinates are x={x:d} y={y:d}")
@@ -101,7 +116,7 @@ def step_create_dragon_at_position(context: Context) -> None:
         >>> (context.dragon.x, context.dragon.y)
         (50, 100)
     """
-    context.dragon = Dragon("Wawelski", x=50, y=100)
+    context.dragon = Dragon("Wawelski", Position(50, 100))
 
 
 @then("Position x is {x:d}")
@@ -122,7 +137,9 @@ def step_position_y(context: Context, y: int) -> None:
 
     Example:
         >>> from types import SimpleNamespace
-        >>> context = SimpleNamespace(dragon=Dragon("Wawelski", y=100))
+        >>> context = SimpleNamespace(
+        ...     dragon=Dragon("Wawelski", Position(y=100))
+        ... )
         >>> step_position_y(context, 100)
     """
     assert context.dragon.y == y

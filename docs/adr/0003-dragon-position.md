@@ -11,13 +11,14 @@ the origin `(0, 0)`.
 
 ## Decision
 
-Store the initial coordinates as public `x` and `y` attributes on `Dragon`.
-Both constructor parameters default to zero and can be supplied independently.
-No screen boundaries are imposed.
+Store the initial coordinates in a `Position` object passed to `Dragon` at
+creation. Each dragon receives its own position object. No screen boundaries
+are imposed.
 
 ```pycon
 >>> from src.dragon import Dragon
->>> dragon = Dragon("Wawelski", x=50, y=100)
+>>> from src.position import Position
+>>> dragon = Dragon("Wawelski", Position(50, 100))
 >>> (dragon.x, dragon.y)
 (50, 100)
 ```

@@ -26,15 +26,15 @@ CI workflows.
 True
 ```
 
-Run the application entry point to create the Wawelski dragon at `(0, 0)`,
-move it to `(1, 1)`, and display both positions:
+Run the application entry point to create the Wawelski dragon at `(50, 100)`,
+move it to `(10, 20)`, and display both positions:
 
 ```pycon
 >>> from main import main
 >>> main()
 Wawelski
-(0, 0)
-(1, 1)
+(50, 100)
+(10, 20)
 0
 ```
 
@@ -48,11 +48,20 @@ top-left corner of the screen. Initial coordinates can also be specified:
 >>> dragon = Dragon("Wawelski")
 >>> (dragon.x, dragon.y)
 (0, 0)
->>> dragon = Dragon("Wawelski", x=50, y=100)
+>>> from src.position import Position
+>>> dragon = Dragon("Wawelski", Position(50, 100))
 >>> (dragon.x, dragon.y)
 (50, 100)
 >>> dragon.get_position()
 '(50, 100)'
+```
+
+Set both coordinates at once with `set_position`:
+
+```pycon
+>>> dragon.set_position(10, 20)
+>>> dragon.get_position()
+'(10, 20)'
 ```
 
 The dragon owns a `Position` object. The existing `x` and `y` attributes

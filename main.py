@@ -1,6 +1,7 @@
 """Application entry point for the Dragon demo."""
 
 from src.dragon import Dragon
+from src.position import Position
 
 
 def main() -> int:
@@ -11,15 +12,14 @@ def main() -> int:
     Example:
         >>> main()
         Wawelski
-        (0, 0)
-        (1, 1)
+        (50, 100)
+        (10, 20)
         0
     """
-    dragon = Dragon("Wawelski", x=0, y=0)
+    dragon = Dragon("Wawelski", Position(50, 100))
     print(dragon.name)
     print(dragon.get_position())
-    dragon.x += 1
-    dragon.y += 1
+    dragon.set_position(10, 20)
     print(dragon.get_position())
     return 0
 

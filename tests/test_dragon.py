@@ -7,6 +7,7 @@ from hypothesis import given
 from hypothesis import strategies as st
 
 from src.dragon import Dragon
+import src.dragon
 
 
 class DragonTestCase(unittest.TestCase):
@@ -90,7 +91,6 @@ def load_tests(
         True
     """
     del loader, pattern
-    import src.dragon
 
     tests.addTests(doctest.DocTestSuite(src.dragon))
     return tests

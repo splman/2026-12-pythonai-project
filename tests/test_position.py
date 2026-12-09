@@ -32,7 +32,7 @@ class DragonPositionCompositionTestCase(unittest.TestCase):
     """Test synchronization between a dragon and its position object.
 
     Example:
-        >>> dragon = Dragon("Wawelski", x=1, y=2)
+        >>> dragon = Dragon("Wawelski", Position(1, 2))
         >>> isinstance(dragon.position, Position)
         True
     """
@@ -46,7 +46,7 @@ class DragonPositionCompositionTestCase(unittest.TestCase):
             >>> dragon.x
             4
         """
-        dragon = Dragon("Wawelski", x=1, y=2)
+        dragon = Dragon("Wawelski", Position(1, 2))
         self.assertIsInstance(dragon.position, Position)
         self.assertEqual((dragon.position.x, dragon.position.y), (1, 2))
         dragon.x, dragon.y = 3, 4

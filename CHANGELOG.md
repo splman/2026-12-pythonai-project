@@ -5,9 +5,11 @@
 - Added Python package metadata, setuptools configuration, and a `dev` extra
   to `pyproject.toml`.
 - Added a manually triggered GitHub Actions workflow for the test suites.
+- Added an API for setting both dragon coordinates after creation.
+- Changed dragon creation to accept a `Position` object as an argument.
+- Updated the demo to initialize Wawelski at `(50, 100)` and move it to `(10, 20)`.
 - Added Behave and Hypothesis to development dependencies.
 - Added `main.py` to create and display the Wawelski dragon.
-- Updated the main demo to show the dragon moving from `(0, 0)` to `(1, 1)`.
 - Added Pylint configuration, development dependency, and standalone launcher.
 - Composed dragons with a position object while preserving coordinate access.
 - Added retrieval of a dragon's current position as a formatted tuple string.

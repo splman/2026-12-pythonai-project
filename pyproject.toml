@@ -21,3 +21,13 @@ packages = ["src"]
 
 [tool.pylint.format]
 max-line-length = 79
+
+[tool.pylint.main]
+persistent = false
+
+[tool.pylint.messages_control]
+disable = [
+    "duplicate-code",
+    "not-callable",
+    "too-few-public-methods",
+]

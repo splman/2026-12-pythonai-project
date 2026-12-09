@@ -1,5 +1,11 @@
 Feature: Dragon position
 
+  Scenario: Dragon can be set at any position
+    Given Dragon is created with name "Wawelski"
+     When Sets position x=1 y=2
+     Then Position x is 1
+      And Position y is 2
+
   Scenario: Create Dragon with default position
     Given Dragon does not exist
     When Dragon is created with name "Wawelski"

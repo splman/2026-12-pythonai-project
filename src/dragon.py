@@ -21,7 +21,7 @@ class Dragon:
         True
         >>> (dragon.x, dragon.y)
         (0, 0)
-        >>> dragon = Dragon("Wawelski", x=50, y=100)
+        >>> dragon = Dragon("Wawelski", Position(50, 100))
         >>> (dragon.x, dragon.y)
         (50, 100)
         >>> Dragon()
@@ -30,33 +30,39 @@ class Dragon:
     """
 
     def __init__(
-        self, name: str | None = None, x: float = 0, y: float = 0
+        self,
+        name: str | None = None,
+        position: Position | None = None,
     ) -> None:
         """Initialize a dragon with a name and position.
 
         :param name: Name assigned to the dragon.
-        :param x: Initial horizontal coordinate.
-        :param y: Initial vertical coordinate.
+        :param position: Position object assigned at creation.
         :return: None.
         :raises ValueError: If the name is missing or blank.
 
         Example:
             >>> Dragon("Wawelski").name
             'Wawelski'
+            >>> dragon = Dragon("Wawelski", Position(50, 100))
+            >>> dragon.get_position()
+            '(50, 100)'
         """
         if name is None or not name.strip():
             raise ValueError("Dragon name is required")
 
         self.name = name
         self.health: int = random.randint(50, 100)
-        self.position: Position = Position(x, y)
+        self.position: Position = (
+            position if position is not None else Position()
+        )
 
     @property
     def x(self) -> float:
         """Return the horizontal coordinate of the composed position.
 
         Example:
-            >>> Dragon("Wawelski", x=1).x
+            >>> Dragon("Wawelski", Position(1)).x
             1
         """
         return self.position.x
@@ -78,7 +84,7 @@ class Dragon:
         """Return the vertical coordinate of the composed position.
 
         Example:
-            >>> Dragon("Wawelski", y=2).y
+            >>> Dragon("Wawelski", Position(y=2)).y
             2
         """
         return self.position.y
@@ -101,8 +107,24 @@ class Dragon:
         :return: Position formatted as a tuple string.
 
         Example:
-            >>> dragon = Dragon("Wawelski", x=1, y=2)
+            >>> dragon = Dragon("Wawelski", Position(1, 2))
             >>> dragon.get_position()
             '(1, 2)'
         """
         return str(self.position)
+
+    def set_position(self, x: float, y: float) -> None:
+        """Set both coordinates of the dragon's position.
+
+        :param x: New horizontal coordinate.
+        :param y: New vertical coordinate.
+        :return: None.
+
+        Example:
+            >>> dragon = Dragon("Wawelski", Position(50, 100))
+            >>> dragon.set_position(10, 20)
+            >>> dragon.get_position()
+            '(10, 20)'
+        """
+        self.position.x = x
+        self.position.y = y
