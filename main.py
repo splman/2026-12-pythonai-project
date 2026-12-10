@@ -22,10 +22,15 @@ def main() -> int:
         (20, 40)
         Damage: 12
         Health after 10 damage: 65
+        Is dead: False
         Health after 20 damage: 45
+        Is dead: False
         Health after 30 damage: 15
+        Is dead: False
         Health after 40 damage: 0
+        Is dead: True
         Health after 50 damage: 0
+        Is dead: True
         0
     """
     dragon = Dragon("Wawelski", Position(50, 100))
@@ -48,6 +53,7 @@ def main() -> int:
     for damage in (10, 20, 30, 40, 50):
         dragon.take_damage(damage)
         print(f"Health after {damage} damage: {dragon.health}")
+        print(f"Is dead: {dragon.is_dead}")
     return 0
 
 

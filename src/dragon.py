@@ -213,3 +213,15 @@ class Dragon:
         if damage < 0:
             raise ValueError("Damage cannot be negative")
         self.health = max(0, self.health - damage)
+
+    @property
+    def is_dead(self) -> bool:
+        """Return whether the dragon has no health remaining.
+
+        Example:
+            >>> dragon = Dragon("Wawelski")
+            >>> dragon.health = 0
+            >>> dragon.is_dead
+            True
+        """
+        return self.health <= 0

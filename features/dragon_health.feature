@@ -11,3 +11,13 @@ Feature: Dragon health
      And Health is 3
      When Takes damage 2
      Then Health is 1
+
+  Scenario: Dragon is dead when health is zero
+    Given Dragon is created with name "Wawelski"
+     When Health is 0
+     Then Is dead
+
+  Scenario: Dragon is dead when health is negative
+    Given Dragon is created with name "Wawelski"
+     When Health is -1
+     Then Is dead

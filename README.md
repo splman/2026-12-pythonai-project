@@ -55,15 +55,33 @@ Wawelski
 (20, 40)
 Damage: 12
 Health after 10 damage: 65
+Is dead: False
 Health after 20 damage: 45
+Is dead: False
 Health after 30 damage: 15
+Is dead: False
 Health after 40 damage: 0
+Is dead: True
 Health after 50 damage: 0
+Is dead: True
 0
 ```
 
 Each dragon receives a randomly generated integer `health` value between
 50 and 100, inclusive, when created.
+
+A dragon is dead when its health is zero or lower. The `is_dead` property
+reports this state:
+
+```pycon
+>>> from src.dragon import Dragon
+>>>
+>>>
+>>> dragon = Dragon("Wawelski")
+>>> dragon.health = 0
+>>> dragon.is_dead
+True
+```
 
 Dragons can take damage with `take_damage`. Health cannot fall below zero:
 

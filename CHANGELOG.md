@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added the `Dragon.is_dead` property for detecting zero or negative health
+  and included the death state in the demo.
 - Require project virtual environments for command-line scripts, add Bash
   launchers alongside Windows batch launchers, and document both workflows.
 - Document the project's testing strategy and update the README title.
