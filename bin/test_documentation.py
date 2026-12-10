@@ -26,7 +26,6 @@ def main() -> int:
             "--convention=pep257",
             "src",
             "bin",
-            "main.py",
         ],
         cwd=ROOT_DIRECTORY,
         check=False,

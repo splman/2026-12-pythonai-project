@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Display a named death message in the Wawelski demo when the dragon's health
+  reaches zero.
 - Added the `Dragon.is_dead` property for detecting zero or negative health
   and included the death state in the demo.
 - Require project virtual environments for command-line scripts, add Bash
@@ -30,7 +32,7 @@
 - Updated the demo to initialize Wawelski at `(50, 100)` and move it to
   `(10, 20)`.
 - Added Behave and Hypothesis to development dependencies.
-- Added `main.py` to create and display the Wawelski dragon.
+- Added `src/main.py` to create and display the Wawelski dragon.
 - Added Pylint configuration, development dependency, and standalone launcher.
 - Composed dragons with a position object while preserving coordinate access.
 - Added retrieval of a dragon's current position as a formatted tuple string.

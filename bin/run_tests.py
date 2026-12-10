@@ -85,7 +85,6 @@ def main() -> int:
     python_files = [
         *sorted((ROOT_DIRECTORY / "src").rglob("*.py")),
         *sorted((ROOT_DIRECTORY / "bin").rglob("*.py")),
-        ROOT_DIRECTORY / "main.py",
     ]
     doctest_files = [
         str(path.relative_to(ROOT_DIRECTORY)) for path in python_files

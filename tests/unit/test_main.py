@@ -5,7 +5,7 @@ from contextlib import redirect_stdout
 from io import StringIO
 from unittest.mock import patch
 
-from main import main
+from src.main import main
 
 
 class MainTestCase(unittest.TestCase):
@@ -28,6 +28,7 @@ class MainTestCase(unittest.TestCase):
             "Health after 30 damage: 15\n"
             "Is dead: False\n"
             "Health after 40 damage: 0\n"
+            "Dragon Wawelski is dead\n"
             "Is dead: True\n"
             "Health after 50 damage: 0\n"
             "Is dead: True\n",

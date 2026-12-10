@@ -1,5 +1,5 @@
 ---
-applyTo: "src/**/*.py,bin/**/*.py,main.py,docs/**/*.md,README.md"
+applyTo: "src/**/*.py,bin/**/*.py,docs/**/*.md,README.md"
 ---
 
 ## Doctest

@@ -8,7 +8,7 @@ sys.path.insert(0, str(ROOT_DIRECTORY))
 
 # pylint: disable=wrong-import-position
 from bin._environment import require_virtual_environment  # noqa: E402
-from main import main as run_application  # noqa: E402
+from src.main import main as run_application  # noqa: E402
 
 
 def main() -> int:

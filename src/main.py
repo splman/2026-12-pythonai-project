@@ -28,12 +28,14 @@ def main() -> int:
         Health after 30 damage: 15
         Is dead: False
         Health after 40 damage: 0
+        Dragon Wawelski is dead
         Is dead: True
         Health after 50 damage: 0
         Is dead: True
         0
     """
     dragon = Dragon("Wawelski", Position(50, 100))
+    death_message_displayed = False
     print(dragon.name)
     print(dragon.get_position())
     dragon.set_position(10, 20)
@@ -53,8 +55,27 @@ def main() -> int:
     for damage in (10, 20, 30, 40, 50):
         dragon.take_damage(damage)
         print(f"Health after {damage} damage: {dragon.health}")
+        if dragon.is_dead and not death_message_displayed:
+            display_death_message(dragon)
+            death_message_displayed = True
         print(f"Is dead: {dragon.is_dead}")
     return 0
+
+
+def display_death_message(dragon: Dragon) -> None:
+    """Display a message when the dragon has died.
+
+    :param dragon: Dragon whose death state should be displayed.
+    :return: None.
+
+    Example:
+        >>> dragon = Dragon("Wawelski")
+        >>> dragon.health = 0
+        >>> display_death_message(dragon)
+        Dragon Wawelski is dead
+    """
+    if dragon.is_dead:
+        print(f"Dragon {dragon.name} is dead")
 
 
 if __name__ == "__main__":

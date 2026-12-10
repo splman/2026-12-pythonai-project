@@ -17,6 +17,11 @@ Feature: Dragon health
      When Health is 0
      Then Is dead
 
+  Scenario: Dragon dies and display message
+    Given Dragon is created with name "Wawelski"
+     When Health is 0
+     Then Text "Dragon Wawelski is dead" is displayed
+
   Scenario: Dragon is dead when health is negative
     Given Dragon is created with name "Wawelski"
      When Health is -1

@@ -29,7 +29,6 @@ def main() -> int:
             "bin",
             "tests",
             "features",
-            "main.py",
         ],
         cwd=ROOT_DIRECTORY,
         check=False,

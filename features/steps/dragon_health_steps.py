@@ -1,7 +1,12 @@
 # pylint: disable=missing-module-docstring,missing-function-docstring
 
+from contextlib import redirect_stdout
+from io import StringIO
+
 from behave import given, then, when
 from behave.runner import Context
+
+from src.main import display_death_message
 
 
 @given("Health is 3")
@@ -12,6 +17,10 @@ def step_health_is_three(context: Context) -> None:
 @when("Health is {health:d}")
 def step_set_health(context: Context, health: int) -> None:
     context.dragon.health = health
+    output = StringIO()
+    with redirect_stdout(output):
+        display_death_message(context.dragon)
+    context.output = output.getvalue()
 
 
 @then("Health is between 50 and 100")
@@ -33,3 +42,8 @@ def step_health_is_one(context: Context) -> None:
 @then("Is dead")
 def step_dragon_is_dead(context: Context) -> None:
     assert context.dragon.is_dead
+
+
+@then('Text "Dragon Wawelski is dead" is displayed')
+def step_death_message_is_displayed(context: Context) -> None:
+    assert context.output == "Dragon Wawelski is dead\n"

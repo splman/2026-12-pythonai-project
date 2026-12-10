@@ -2,6 +2,42 @@
 
 The project provides a `Dragon` domain model.
 
+## Project map
+
+```text
+.
+├── bin/       Application, test, and CI-support scripts
+├── docs/      Project documentation
+│   └── adr/   Architecture Decision Records
+├── features/  Behavior-driven feature specifications and steps
+├── src/       Application and domain code
+└── tests/     Automated unit and property-based tests
+```
+
+## Where to find
+
+- Dragon behavior and position: `src/dragon.py` and `src/position.py`
+- Demo use case: `src/main.py`
+- Unit tests: `tests/unit/domain/`
+- Behavior specifications: `features/`
+- Project setup and development tools: `pyproject.toml`
+- Continuous integration workflow: `.github/workflows/tests.yml`
+- Release history: `CHANGELOG.md`
+
+## Features
+
+- Create named dragons with random initial health from 50 to 100.
+- Set, retrieve, and move a dragon's position in four directions.
+- Deal random damage from 5 to 20 and apply damage to a dragon.
+- Detect when a dragon's health reaches zero and display its death message.
+
+## Behaviour
+
+The expected behaviour is described in Gherkin scenarios and tested with
+Behave. The scenarios cover dragon creation and validation, health and damage,
+death messages, and position changes. They focus on observable outcomes so
+the same requirements can be checked independently of implementation details.
+
 ## Development setup
 
 The project metadata, Python requirement, and development dependencies are
@@ -41,7 +77,7 @@ move it to `(10, 20)`, and display both positions:
 
 ```pycon
 >>> from unittest.mock import patch
->>> from main import main
+>>> from src.main import main
 >>>
 >>>
 >>> with patch("src.dragon.random.randint", side_effect=[75, 12]):
@@ -61,6 +97,7 @@ Is dead: False
 Health after 30 damage: 15
 Is dead: False
 Health after 40 damage: 0
+Dragon Wawelski is dead
 Is dead: True
 Health after 50 damage: 0
 Is dead: True

@@ -1,4 +1,4 @@
-# 0006: Pylint static analysis
+# 0006: Pylint
 
 ## Status
 
@@ -6,14 +6,15 @@ Accepted
 
 ## Context
 
-The project needs a repeatable static analysis command independent of its
-unit, documentation, and behavior tests.
+The project needs a repeatable Python static-analysis tool that can be run
+independently of its unit, documentation, and behavior tests.
 
 ## Decision
 
-Declare Pylint as a development dependency, configure its maximum line length
-in `pyproject.toml`, and provide a standalone launcher. The launcher uses the
-active Python interpreter and returns Pylint's exit status.
+Use Pylint for Python static analysis. Declare it as a development dependency,
+configure its maximum line length in `pyproject.toml`, and provide a
+standalone launcher. The launcher uses the project virtual environment and
+returns Pylint's exit status.
 
 ```pycon
 >>> from bin.run_pylint import main
