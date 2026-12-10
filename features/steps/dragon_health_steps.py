@@ -1,5 +1,6 @@
 # pylint: disable=missing-module-docstring,missing-function-docstring
 
+import re
 from contextlib import redirect_stdout
 from io import StringIO
 
@@ -46,4 +47,11 @@ def step_dragon_is_dead(context: Context) -> None:
 
 @then('Text "Dragon Wawelski is dead" is displayed')
 def step_death_message_is_displayed(context: Context) -> None:
-    assert context.output == "Dragon Wawelski is dead\n"
+    assert context.output.startswith("Dragon Wawelski is dead\n")
+
+
+@then('Text "AMOUNT gold dropped" is displayed')
+def step_gold_drop_is_displayed(context: Context) -> None:
+    match = re.search(r"^(\d+) gold dropped$", context.output, re.MULTILINE)
+    assert match is not None
+    assert 1 <= int(match.group(1)) <= 100

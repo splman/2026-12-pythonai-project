@@ -1,5 +1,7 @@
 """Application entry point for the Dragon demo."""
 
+import random
+
 from src.dragon import Dragon
 from src.position import Position
 
@@ -11,7 +13,9 @@ def main() -> int:
 
     Example:
         >>> from unittest.mock import patch
-        >>> with patch("src.dragon.random.randint", side_effect=[75, 12]):
+        >>> with patch(
+        ...     "src.dragon.random.randint", side_effect=[75, 12, 42]
+        ... ):
         ...     main()
         Wawelski
         (50, 100)
@@ -29,6 +33,7 @@ def main() -> int:
         Is dead: False
         Health after 40 damage: 0
         Dragon Wawelski is dead
+        42 gold dropped
         Is dead: True
         Health after 50 damage: 0
         Is dead: True
@@ -69,13 +74,17 @@ def display_death_message(dragon: Dragon) -> None:
     :return: None.
 
     Example:
+        >>> from unittest.mock import patch
         >>> dragon = Dragon("Wawelski")
         >>> dragon.health = 0
-        >>> display_death_message(dragon)
+        >>> with patch("src.main.random.randint", return_value=25):
+        ...     display_death_message(dragon)
         Dragon Wawelski is dead
+        25 gold dropped
     """
     if dragon.is_dead:
         print(f"Dragon {dragon.name} is dead")
+        print(f"{random.randint(1, 100)} gold dropped")
 
 
 if __name__ == "__main__":

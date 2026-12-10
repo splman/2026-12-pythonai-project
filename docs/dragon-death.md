@@ -19,15 +19,19 @@ True
 Damage taken through `take_damage` is clamped at zero, so a dragon cannot
 reach negative health through normal damage handling.
 
-The demo displays a message when the dragon reaches zero health:
+The demo displays a message and a random gold drop from 1 to 100 when the
+dragon reaches zero health:
 
 ```pycon
+>>> from unittest.mock import patch
 >>> from src.dragon import Dragon
 >>> from src.main import display_death_message
 >>>
 >>>
 >>> dragon = Dragon("Wawelski")
 >>> dragon.health = 0
->>> display_death_message(dragon)
+>>> with patch("src.main.random.randint", return_value=25):
+...     display_death_message(dragon)
 Dragon Wawelski is dead
+25 gold dropped
 ```

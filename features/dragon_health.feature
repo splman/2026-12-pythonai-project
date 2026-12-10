@@ -22,6 +22,11 @@ Feature: Dragon health
      When Health is 0
      Then Text "Dragon Wawelski is dead" is displayed
 
+  Scenario: Dragon dies and display gold
+    Given Dragon is created with name "Wawelski"
+     When Health is 0
+     Then Text "AMOUNT gold dropped" is displayed
+
   Scenario: Dragon is dead when health is negative
     Given Dragon is created with name "Wawelski"
      When Health is -1

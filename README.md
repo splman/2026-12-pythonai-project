@@ -29,7 +29,8 @@ The project provides a `Dragon` domain model.
 - Create named dragons with random initial health from 50 to 100.
 - Set, retrieve, and move a dragon's position in four directions.
 - Deal random damage from 5 to 20 and apply damage to a dragon.
-- Detect when a dragon's health reaches zero and display its death message.
+- Detect when a dragon's health reaches zero, display its death message, and
+  show a random gold drop from 1 to 100.
 
 ## Behaviour
 
@@ -80,7 +81,7 @@ move it to `(10, 20)`, and display both positions:
 >>> from src.main import main
 >>>
 >>>
->>> with patch("src.dragon.random.randint", side_effect=[75, 12]):
+>>> with patch("src.dragon.random.randint", side_effect=[75, 12, 42]):
 ...     main()
 Wawelski
 (50, 100)
@@ -98,6 +99,7 @@ Health after 30 damage: 15
 Is dead: False
 Health after 40 damage: 0
 Dragon Wawelski is dead
+42 gold dropped
 Is dead: True
 Health after 50 damage: 0
 Is dead: True
@@ -118,6 +120,23 @@ reports this state:
 >>> dragon.health = 0
 >>> dragon.is_dead
 True
+```
+
+When a dragon dies, the demo displays its death message and a random gold
+drop between 1 and 100:
+
+```pycon
+>>> from unittest.mock import patch
+>>> from src.dragon import Dragon
+>>> from src.main import display_death_message
+>>>
+>>>
+>>> dragon = Dragon("Wawelski")
+>>> dragon.health = 0
+>>> with patch("src.main.random.randint", return_value=25):
+...     display_death_message(dragon)
+Dragon Wawelski is dead
+25 gold dropped
 ```
 
 Dragons can take damage with `take_damage`. Health cannot fall below zero:
