@@ -12,9 +12,11 @@ docstrings, run mutation tests, and verify formatting.
 ## Decision
 
 Add Coverage.py, Flake8, pydocstyle, Cosmic Ray, and Ruff as development
-dependencies. Provide dedicated Windows batch launchers and Python entry
-points for each check. Coverage measures unit tests against `src/`; Cosmic
-Ray mutates `src/` and runs the unit test suite for each mutation.
+dependencies. Provide dedicated Windows batch and Bash launchers alongside
+Python entry points for each check. Launchers require the project virtual
+environment and return the underlying tool's failure status. Coverage
+measures unit tests against `src/`; Cosmic Ray mutates `src/` and runs the
+unit test suite for each mutation.
 
 The Cosmic Ray session is stored in `.cosmic-ray/session.sqlite`, which is
 ignored by Git. Each launcher returns the underlying tool's failure status

@@ -1,4 +1,4 @@
-# Dragon project
+# Dragon Class
 
 The project provides a `Dragon` domain model.
 
@@ -6,10 +6,18 @@ The project provides a `Dragon` domain model.
 
 The project metadata, Python requirement, and development dependencies are
 declared in `pyproject.toml`. Install the project and its development tools
-from the repository root with:
+into a project virtual environment from the repository root:
 
 ```powershell
-python -m pip install -e ".[dev]"
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+```
+
+On Linux or macOS, use:
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -e ".[dev]"
 ```
 
 `requirements-dev.txt` provides the equivalent installation for scripts and
@@ -145,7 +153,20 @@ Run the demo with the Windows launcher:
 .\bin\run_demo.bat
 ```
 
-Run unit, source and Markdown doctests, Hypothesis, and Behave suites with:
+On Linux or macOS, use:
+
+```bash
+bash bin/run_demo.sh
+```
+
+Run unit, source and Markdown doctests, Hypothesis, and Behave suites with
+the Bash launcher:
+
+```bash
+bash bin/run_tests.sh
+```
+
+On Windows, run:
 
 ```powershell
 .\bin\run_tests.bat
@@ -162,15 +183,20 @@ Install Pylint in the project's virtual environment:
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 ```
 
-Run Pylint independently of the test suite:
+Run Pylint independently of the test suite on Windows:
 
 ```powershell
 .\bin\run_pylint.bat
 ```
 
-On other platforms, run `python bin/run_pylint.py` with the virtual
-environment activated. The launcher checks `src`, `bin`, `tests`, and
-`features/steps` and returns Pylint's exit status.
+On Linux or macOS, use:
+
+```bash
+bash bin/run_pylint.sh
+```
+
+The launchers require `.venv` and return Pylint's exit status. Pylint checks
+`src`, `bin`, `tests`, and `features/steps`.
 
 ## Code quality and coverage
 
@@ -185,14 +211,14 @@ Cosmic Ray, and Ruff. On Windows, run these checks independently:
 .\bin\test-formatter.bat
 ```
 
-Equivalent Python entry points are available on every platform:
+On Linux or macOS, use the matching Bash launchers:
 
-```powershell
-python bin/test_coverage.py
-python bin/test_flake8.py
-python bin/test_documentation.py
-python bin/test_mutation.py
-python bin/test_formatter.py
+```bash
+bash bin/test-coverage.sh
+bash bin/test-codestyle.sh
+bash bin/test-documentation.sh
+bash bin/test-mutation.sh
+bash bin/test-formatter.sh
 ```
 
 Coverage measures the unit tests against `src/`. Flake8 checks application

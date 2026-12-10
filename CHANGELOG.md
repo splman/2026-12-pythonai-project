@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Require project virtual environments for command-line scripts, add Bash
+  launchers alongside Windows batch launchers, and document both workflows.
+- Document the project's testing strategy and update the README title.
 - Added launchers and development dependencies for coverage, Flake8,
   pydocstyle, Cosmic Ray mutation testing, and Ruff formatting.
 

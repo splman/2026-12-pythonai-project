@@ -2,14 +2,13 @@
 # pylint: disable=missing-function-docstring
 import doctest
 import unittest
-from hypothesis import given
-from hypothesis import strategies as st
+from hypothesis import given, strategies as st
 
-from src.dragon import Dragon
 import src.dragon
+from src.dragon import Dragon
 
 
-class DragonTestCase(unittest.TestCase):
+class DragonCreationTestCase(unittest.TestCase):
     def test_create_dragon_with_name(self):
         dragon = Dragon("Wawelski")
         self.assertIsInstance(dragon, Dragon)

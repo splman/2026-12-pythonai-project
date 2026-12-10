@@ -21,7 +21,9 @@ jobs:
           cache-dependency-path: requirements-dev.txt
 
       - name: Install dependencies
-        run: python -m pip install -r requirements-dev.txt
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements-dev.txt
 
       - name: Run tests
-        run: python bin/run_tests.py
+        run: bash bin/run_tests.sh

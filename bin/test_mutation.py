@@ -7,8 +7,12 @@ import sys
 import sysconfig
 from pathlib import Path
 
-
 ROOT_DIRECTORY = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT_DIRECTORY))
+
+# pylint: disable=wrong-import-position
+from bin._environment import require_virtual_environment  # noqa: E402
+
 SESSION_DIRECTORY = ROOT_DIRECTORY / ".cosmic-ray"
 SESSION_FILE = SESSION_DIRECTORY / "session.sqlite"
 BASELINE_FILE = SESSION_DIRECTORY / "baseline.sqlite"
@@ -89,4 +93,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    require_virtual_environment()
     raise SystemExit(main())

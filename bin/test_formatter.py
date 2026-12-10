@@ -4,8 +4,11 @@ import subprocess
 import sys
 from pathlib import Path
 
-
 ROOT_DIRECTORY = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT_DIRECTORY))
+
+# pylint: disable=wrong-import-position
+from bin._environment import require_virtual_environment  # noqa: E402
 
 
 def main() -> int:
@@ -34,4 +37,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    require_virtual_environment()
     raise SystemExit(main())
