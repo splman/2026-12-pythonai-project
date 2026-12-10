@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Display a random gold drop from 1 to 100 when a dragon dies in the demo.
+- Extract gold-drop generation into the `GoldDropGenerator` class.
 - Display a named death message in the Wawelski demo when the dragon's health
   reaches zero.
 - Added the `Dragon.is_dead` property for detecting zero or negative health

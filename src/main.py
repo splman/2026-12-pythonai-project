@@ -3,6 +3,7 @@
 import random
 
 from src.dragon import Dragon
+from src.gold_drop_generator import GoldDropGenerator
 from src.position import Position
 
 
@@ -84,7 +85,8 @@ def display_death_message(dragon: Dragon) -> None:
     """
     if dragon.is_dead:
         print(f"Dragon {dragon.name} is dead")
-        print(f"{random.randint(1, 100)} gold dropped")
+        generator = GoldDropGenerator(random.randint)
+        print(f"{generator.generate()} gold dropped")
 
 
 if __name__ == "__main__":

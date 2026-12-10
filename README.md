@@ -139,6 +139,16 @@ Dragon Wawelski is dead
 25 gold dropped
 ```
 
+The `GoldDropGenerator` can also be used independently:
+
+```pycon
+>>> from src.gold_drop_generator import GoldDropGenerator
+>>>
+>>>
+>>> GoldDropGenerator(lambda minimum, maximum: minimum).generate()
+1
+```
+
 Dragons can take damage with `take_damage`. Health cannot fall below zero:
 
 ```pycon

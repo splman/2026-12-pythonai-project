@@ -35,3 +35,14 @@ dragon reaches zero health:
 Dragon Wawelski is dead
 25 gold dropped
 ```
+
+`GoldDropGenerator` owns the random range used for the reward and accepts a
+random-number function for deterministic use:
+
+```pycon
+>>> from src.gold_drop_generator import GoldDropGenerator
+>>>
+>>>
+>>> GoldDropGenerator(lambda minimum, maximum: minimum).generate()
+1
+```
