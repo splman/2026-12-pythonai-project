@@ -1,4 +1,3 @@
-
 # pylint: disable=missing-module-docstring,missing-class-docstring
 # pylint: disable=missing-function-docstring
 import doctest
@@ -11,7 +10,6 @@ import src.dragon
 
 
 class DragonTestCase(unittest.TestCase):
-
     def test_create_dragon_with_name(self):
         dragon = Dragon("Wawelski")
         self.assertIsInstance(dragon, Dragon)

@@ -6,7 +6,8 @@ from pathlib import Path
 ROOT_DIRECTORY = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIRECTORY))
 
-from main import main as run_application  # pylint: disable=wrong-import-position
+# pylint: disable=wrong-import-position
+from main import main as run_application  # noqa: E402
 
 
 def main() -> int:

@@ -9,7 +9,6 @@ from src.dragon import Dragon
 
 
 class DragonHealthTestCase(unittest.TestCase):
-
     def test_health_is_generated_for_each_dragon(self):
         with patch(
             "src.dragon.random.randint", side_effect=[50, 100]

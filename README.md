@@ -46,11 +46,26 @@ Wawelski
 (20, 35)
 (20, 40)
 Damage: 12
+Health after 10 damage: 65
+Health after 20 damage: 45
+Health after 30 damage: 15
+Health after 40 damage: 0
+Health after 50 damage: 0
 0
 ```
 
 Each dragon receives a randomly generated integer `health` value between
 50 and 100, inclusive, when created.
+
+Dragons can take damage with `take_damage`. Health cannot fall below zero:
+
+```pycon
+>>> dragon = Dragon("Wawelski")
+>>> dragon.health = 3
+>>> dragon.take_damage(2)
+>>> dragon.health
+1
+```
 
 Dragons can deal a random integer amount of damage from 5 to 20, inclusive:
 
@@ -156,3 +171,32 @@ Run Pylint independently of the test suite:
 On other platforms, run `python bin/run_pylint.py` with the virtual
 environment activated. The launcher checks `src`, `bin`, `tests`, and
 `features/steps` and returns Pylint's exit status.
+
+## Code quality and coverage
+
+The development dependencies also include Coverage.py, Flake8, pydocstyle,
+Cosmic Ray, and Ruff. On Windows, run these checks independently:
+
+```powershell
+.\bin\test-coverage.bat
+.\bin\test-codestyle.bat
+.\bin\test-documentation.bat
+.\bin\test-mutation.bat
+.\bin\test-formatter.bat
+```
+
+Equivalent Python entry points are available on every platform:
+
+```powershell
+python bin/test_coverage.py
+python bin/test_flake8.py
+python bin/test_documentation.py
+python bin/test_mutation.py
+python bin/test_formatter.py
+```
+
+Coverage measures the unit tests against `src/`. Flake8 checks application
+code, launchers, tests, and Behave steps; pydocstyle checks production-code
+docstrings; Ruff checks formatting without changing files. Cosmic Ray mutates
+`src/`, runs the unit test suite for each mutation, and reports the results.
+Its session files are stored under `.cosmic-ray/`.

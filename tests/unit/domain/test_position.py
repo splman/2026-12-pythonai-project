@@ -9,7 +9,6 @@ from src.position import Position
 
 
 class PositionTestCase(unittest.TestCase):
-
     def test_default_and_explicit_coordinates(self):
         self.assertEqual((Position().x, Position().y), (0, 0))
         position = Position(-1.5, 2)
@@ -28,7 +27,6 @@ class PositionTestCase(unittest.TestCase):
 
 
 class DragonPositionCompositionTestCase(unittest.TestCase):
-
     def test_coordinates_are_synchronized_in_both_directions(self):
         dragon = Dragon("Wawelski", Position(1, 2))
         self.assertIsInstance(dragon.position, Position)

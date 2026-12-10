@@ -12,12 +12,20 @@ dependencies = []
 [project.optional-dependencies]
 dev = [
     "behave",
+    "cosmic-ray",
+    "coverage",
+    "flake8",
     "hypothesis",
+    "pydocstyle",
     "pylint",
+    "ruff",
 ]
 
 [tool.setuptools]
 packages = ["src"]
+
+[tool.ruff]
+line-length = 79
 
 [tool.pylint.format]
 max-line-length = 79

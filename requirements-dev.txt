@@ -1,1 +1,2 @@
+# Installs the testing and quality tools declared in pyproject.toml.
 -e .[dev]

@@ -9,7 +9,6 @@ from src.position import Position
 
 
 class DragonPositionTestCase(unittest.TestCase):
-
     def test_default_position(self):
         dragon = Dragon("Wawelski")
         self.assertEqual((dragon.x, dragon.y), (0, 0))
@@ -37,15 +36,12 @@ class DragonPositionTestCase(unittest.TestCase):
 
 
 class DragonGetPositionTestCase(unittest.TestCase):
-
     def test_get_position_returns_exact_tuple_string(self):
         dragon = Dragon("Wawelski", Position(1, 2))
         self.assertEqual(dragon.get_position(), "(1, 2)")
 
     @given(x=st.integers(), y=st.integers())
-    def test_get_position_preserves_integer_coordinates(
-        self, x: int, y: int
-    ):
+    def test_get_position_preserves_integer_coordinates(self, x: int, y: int):
         dragon = Dragon("Wawelski", Position(x, y))
         self.assertEqual(dragon.get_position(), f"({x}, {y})")
 
@@ -59,7 +55,6 @@ class DragonGetPositionTestCase(unittest.TestCase):
 
 
 class DragonSetPositionTestCase(unittest.TestCase):
-
     def test_set_position_updates_both_coordinates(self):
         dragon = Dragon("Wawelski", Position(50, 100))
         dragon.set_position(10, 20)
@@ -76,7 +71,6 @@ class DragonSetPositionTestCase(unittest.TestCase):
 
 
 class DragonPositionCompositionPropertyTestCase(unittest.TestCase):
-
     @given(x=st.integers(), y=st.integers())
     def test_mutations_are_synchronized(self, x: int, y: int):
         dragon = Dragon("Wawelski")
@@ -87,7 +81,6 @@ class DragonPositionCompositionPropertyTestCase(unittest.TestCase):
 
 
 class DragonMovementTestCase(unittest.TestCase):
-
     def test_move_right_updates_only_x(self):
         dragon = Dragon("Wawelski", Position(10, 20))
         dragon.move_right(1)

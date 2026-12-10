@@ -11,13 +11,19 @@ from main import main
 class MainTestCase(unittest.TestCase):
     def test_demo_prints_expected_dragon_and_positions(self):
         output = StringIO()
-        with patch(
-            "src.dragon.random.randint", side_effect=[75, 12]
-        ), redirect_stdout(output):
+        with (
+            patch("src.dragon.random.randint", side_effect=[75, 12]),
+            redirect_stdout(output),
+        ):
             status = main()
         self.assertEqual(status, 0)
         self.assertEqual(
             output.getvalue(),
             "Wawelski\n(50, 100)\n(10, 20)\n(0, 40)\n"
-            "(5, 40)\n(20, 35)\n(20, 40)\nDamage: 12\n",
+            "(5, 40)\n(20, 35)\n(20, 40)\nDamage: 12\n"
+            "Health after 10 damage: 65\n"
+            "Health after 20 damage: 45\n"
+            "Health after 30 damage: 15\n"
+            "Health after 40 damage: 0\n"
+            "Health after 50 damage: 0\n",
         )

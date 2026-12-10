@@ -10,11 +10,8 @@ from bin import run_pylint
 
 
 class RunPylintTestCase(unittest.TestCase):
-
     @patch("bin.run_pylint.subprocess.run")
-    def test_runs_pylint_and_propagates_exit_status(
-        self, run_mock: MagicMock
-    ):
+    def test_runs_pylint_and_propagates_exit_status(self, run_mock: MagicMock):
         run_mock.return_value.returncode = 8
         self.assertEqual(run_pylint.main(), 8)
         run_mock.assert_called_once_with(

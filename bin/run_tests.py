@@ -29,10 +29,12 @@ def run_markdown_doctests() -> bool:
 
     for path in documentation:
         content = path.read_text(encoding="utf-8")
-        blocks = list(re.finditer(
-            r"(?ms)^```pycon[ \t]*\r?\n(.*?)^```[ \t]*$",
-            content,
-        ))
+        blocks = list(
+            re.finditer(
+                r"(?ms)^```pycon[ \t]*\r?\n(.*?)^```[ \t]*$",
+                content,
+            )
+        )
         if not blocks:
             continue
         examples = "\n".join(match.group(1) for match in blocks)

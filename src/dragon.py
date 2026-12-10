@@ -195,3 +195,21 @@ class Dragon:
             12
         """
         return random.randint(5, 20)
+
+    def take_damage(self, damage: int) -> None:
+        """Reduce health by damage without allowing health below zero.
+
+        :param damage: Non-negative amount of damage to take.
+        :return: None.
+        :raises ValueError: If damage is negative.
+
+        Example:
+            >>> dragon = Dragon("Wawelski")
+            >>> dragon.health = 3
+            >>> dragon.take_damage(2)
+            >>> dragon.health
+            1
+        """
+        if damage < 0:
+            raise ValueError("Damage cannot be negative")
+        self.health = max(0, self.health - damage)

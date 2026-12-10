@@ -2,8 +2,14 @@
 
 ## Unreleased
 
+- Added launchers and development dependencies for coverage, Flake8,
+  pydocstyle, Cosmic Ray mutation testing, and Ruff formatting.
+
 - Added random dragon damage between 5 and 20 and included the complete
   movement and damage use case in the demo.
+
+- Added dragon damage reception, reducing health without allowing it to fall
+  below zero.
 
 - Updated the demo to move Wawelski left by 10 and down by 20.
 
