@@ -37,6 +37,9 @@ The project provides a `Dragon` domain model.
   once it dies via `Dragon.texture`.
 - Report a health-based status (`Full Health`, `Injured`, `Badly Wounded`,
   `Near Death`, `Dead`) via `Dragon.status`; see `docs/dragon-status.md`.
+- Create the hero "Alice" (25-75 health, 1-12 damage, `Warrior`) that moves,
+  takes damage, and drops its gold on death, and run a turn-based `fight`
+  against a dragon; see `docs/hero.md`.
 
 ## Behaviour
 
