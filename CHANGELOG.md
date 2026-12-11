@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- A dead dragon can no longer deal damage (returns 0), take damage, or move.
+
 - Added `Dragon.status`, returning `Full Health`, `Injured`, `Badly Wounded`,
   `Near Death`, or `Dead` based on health percentage.
 
