@@ -4,6 +4,7 @@
 
 - Added the `Hero` class ("Alice") and the turn-based `fight` between a
   dragon and a hero.
+- A dead dragon can no longer deal damage (returns 0), take damage, or move.
 
 - Added `Dragon.status`, returning `Full Health`, `Injured`, `Badly Wounded`,
   `Near Death`, or `Dead` based on health percentage.
