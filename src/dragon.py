@@ -9,8 +9,7 @@ class Dragon:
     """Represent a dragon.
 
     :param name: Name assigned to the dragon.
-    :param x: Initial horizontal coordinate.
-    :param y: Initial vertical coordinate.
+    :param position: Initial position.
     :raises ValueError: If the name is missing or blank.
 
     Example:
@@ -46,7 +45,7 @@ class Dragon:
             'Wawelski'
             >>> dragon = Dragon("Wawelski", Position(50, 100))
             >>> dragon.get_position()
-            '(50, 100)'
+            '(50, 100, 0)'
         """
         if name is None or not name.strip():
             raise ValueError("Dragon name is required")
@@ -101,6 +100,26 @@ class Dragon:
         """
         self.position.y = value
 
+    @property
+    def z(self) -> float:
+        """Return the depth coordinate.
+
+        >>> Dragon("Wawelski", Position(z=-2)).z
+        -2
+        """
+        return self.position.z
+
+    @z.setter
+    def z(self, value: float) -> None:
+        """Update the depth coordinate.
+
+        >>> dragon = Dragon("Wawelski")
+        >>> dragon.z = 3
+        >>> dragon.position.z
+        3
+        """
+        self.position.z = value
+
     def get_position(self) -> str:
         """Return the dragon's current position.
 
@@ -109,25 +128,30 @@ class Dragon:
         Example:
             >>> dragon = Dragon("Wawelski", Position(1, 2))
             >>> dragon.get_position()
-            '(1, 2)'
+            '(1, 2, 0)'
         """
         return str(self.position)
 
-    def set_position(self, x: float, y: float) -> None:
-        """Set both coordinates of the dragon's position.
+    def set_position(
+        self, x: float, y: float, z: float | None = None
+    ) -> None:
+        """Set x and y, preserving z unless explicitly provided.
 
         :param x: New horizontal coordinate.
         :param y: New vertical coordinate.
+        :param z: Optional new depth coordinate.
         :return: None.
 
         Example:
             >>> dragon = Dragon("Wawelski", Position(50, 100))
             >>> dragon.set_position(10, 20)
             >>> dragon.get_position()
-            '(10, 20)'
+            '(10, 20, 0)'
         """
         self.position.x = x
         self.position.y = y
+        if z is not None:
+            self.position.z = z
 
     def move_right(self, distance: float) -> None:
         """Move the dragon right by a distance.
@@ -139,7 +163,7 @@ class Dragon:
             >>> dragon = Dragon("Wawelski", Position(10, 20))
             >>> dragon.move_right(1)
             >>> dragon.get_position()
-            '(11, 20)'
+            '(11, 20, 0)'
         """
         self.position.x += distance
 
@@ -153,7 +177,7 @@ class Dragon:
             >>> dragon = Dragon("Wawelski", Position(10, 20))
             >>> dragon.move_left(2)
             >>> dragon.get_position()
-            '(8, 20)'
+            '(8, 20, 0)'
         """
         self.position.x -= distance
 
@@ -167,7 +191,7 @@ class Dragon:
             >>> dragon = Dragon("Wawelski", Position(10, 20))
             >>> dragon.move_down(3)
             >>> dragon.get_position()
-            '(10, 23)'
+            '(10, 23, 0)'
         """
         self.position.y += distance
 
@@ -181,9 +205,29 @@ class Dragon:
             >>> dragon = Dragon("Wawelski", Position(10, 20))
             >>> dragon.move_up(4)
             >>> dragon.get_position()
-            '(10, 16)'
+            '(10, 16, 0)'
         """
         self.position.y -= distance
+
+    def move_forward(self, distance: float) -> None:
+        """Increase depth by a distance, clamped to the world's bounds.
+
+        >>> dragon = Dragon("Wawelski")
+        >>> dragon.move_forward(10)
+        >>> dragon.z
+        10
+        """
+        self.position.z += distance
+
+    def move_backward(self, distance: float) -> None:
+        """Decrease depth by a distance, clamped to the world's bounds.
+
+        >>> dragon = Dragon("Wawelski")
+        >>> dragon.move_backward(10)
+        >>> dragon.z
+        -10
+        """
+        self.position.z -= distance
 
     def deal_damage(self) -> int:
         """Return a random damage value between 5 and 20, inclusive.

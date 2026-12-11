@@ -24,7 +24,7 @@ delegate to that object, and `get_position()` delegates formatting to it.
 >>> dragon.x
 3
 >>> dragon.get_position()
-'(3, 2)'
+'(3, 2, 0)'
 ```
 
 ## Consequences

@@ -37,10 +37,24 @@ def step_set_position(context: Context, x: int, y: int) -> None:
     context.dragon.set_position(x, y)
 
 
+@when("Sets position x={x:d} y={y:d} z={z:d}")
+def step_set_position_3d(context: Context, x: int, y: int, z: int) -> None:
+    context.dragon.set_position(x, y, z)
+
+
 @when("The position object's coordinates are x={x:d} y={y:d}")
 def step_update_position_object(context: Context, x: int, y: int) -> None:
     context.dragon.position.x = x
     context.dragon.position.y = y
+
+
+@when("The position object's coordinates are x={x:d} y={y:d} z={z:d}")
+def step_update_position_object_3d(
+    context: Context, x: int, y: int, z: int
+) -> None:
+    context.dragon.position.x = x
+    context.dragon.position.y = y
+    context.dragon.position.z = z
 
 
 @then('Result is exactly "{position}"')
@@ -63,6 +77,11 @@ def step_position_y(context: Context, y: int) -> None:
     assert context.dragon.y == y
 
 
+@then("Position z is {z:d}")
+def step_position_z(context: Context, z: int) -> None:
+    assert context.dragon.z == z
+
+
 @when("Changes position right by {distance:d}")
 def step_move_right(context: Context, distance: int) -> None:
     context.dragon.move_right(distance)
@@ -81,3 +100,13 @@ def step_move_down(context: Context, distance: int) -> None:
 @when("Changes position up by {distance:d}")
 def step_move_up(context: Context, distance: int) -> None:
     context.dragon.move_up(distance)
+
+
+@when("Changes position forward by {distance:d}")
+def step_move_forward(context: Context, distance: int) -> None:
+    context.dragon.move_forward(distance)
+
+
+@when("Changes position backward by {distance:d}")
+def step_move_backward(context: Context, distance: int) -> None:
+    context.dragon.move_backward(distance)

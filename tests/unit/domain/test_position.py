@@ -10,20 +10,30 @@ from src.position import Position
 
 class PositionTestCase(unittest.TestCase):
     def test_default_and_explicit_coordinates(self):
-        self.assertEqual((Position().x, Position().y), (0, 0))
-        position = Position(-1.5, 2)
-        self.assertEqual((position.x, position.y), (-1.5, 2))
-        self.assertEqual(str(position), "(-1.5, 2)")
+        position = Position()
+        self.assertEqual((position.x, position.y, position.z), (0, 0, 0))
+        position = Position(1.5, 2, -3)
+        self.assertEqual((position.x, position.y, position.z), (1.5, 2, -3))
+        self.assertEqual(str(position), "(1.5, 2, -3)")
 
     @given(
         x=st.floats(allow_nan=False, allow_infinity=False),
         y=st.floats(allow_nan=False, allow_infinity=False),
+        z=st.floats(allow_nan=False, allow_infinity=False),
     )
-    def test_arbitrary_finite_coordinates_are_preserved(
-        self, x: float, y: float
+    def test_finite_coordinates_are_clamped_on_creation_and_assignment(
+        self, x: float, y: float, z: float
     ):
-        position = Position(x, y)
-        self.assertEqual((position.x, position.y), (x, y))
+        expected = (
+            min(1920, max(0, x)),
+            min(1080, max(0, y)),
+            min(100, max(-100, z)),
+        )
+        position = Position(x, y, z)
+        self.assertEqual((position.x, position.y, position.z), expected)
+        position = Position()
+        position.x, position.y, position.z = x, y, z
+        self.assertEqual((position.x, position.y, position.z), expected)
 
 
 class DragonPositionCompositionTestCase(unittest.TestCase):
@@ -33,12 +43,15 @@ class DragonPositionCompositionTestCase(unittest.TestCase):
         self.assertEqual((dragon.position.x, dragon.position.y), (1, 2))
         dragon.x, dragon.y = 3, 4
         self.assertEqual((dragon.position.x, dragon.position.y), (3, 4))
-        dragon.position.x, dragon.position.y = -1.5, 6
-        self.assertEqual((dragon.x, dragon.y), (-1.5, 6))
-        self.assertEqual(dragon.get_position(), "(-1.5, 6)")
+        dragon.position.x, dragon.position.y = 1.5, 6
+        dragon.z = -5
+        self.assertEqual(
+            (dragon.x, dragon.y, dragon.position.z), (1.5, 6, -5)
+        )
+        self.assertEqual(dragon.get_position(), "(1.5, 6, -5)")
 
     def test_dragons_have_independent_positions(self):
         first, second = Dragon("A"), Dragon("B")
         self.assertIsNot(first.position, second.position)
         first.x = 5
-        self.assertEqual(second.get_position(), "(0, 0)")
+        self.assertEqual(second.get_position(), "(0, 0, 0)")

@@ -22,8 +22,8 @@ class MainTestCase(unittest.TestCase):
         self.assertEqual(status, 0)
         self.assertEqual(
             output.getvalue(),
-            "Wawelski\n(50, 100)\n(10, 20)\n(0, 40)\n"
-            "(5, 40)\n(20, 35)\n(20, 40)\nDamage: 12\n"
+            "Wawelski\n(50, 100, 0)\n(10, 20, 0)\n(0, 40, 0)\n"
+            "(15, 40, 0)\n(30, 35, 0)\n(30, 40, 0)\nDamage: 12\n"
             "Health after 10 damage: 65\n"
             "Is dead: False\n"
             "Health after 20 damage: 45\n"

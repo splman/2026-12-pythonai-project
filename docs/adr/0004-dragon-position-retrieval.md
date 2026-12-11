@@ -11,8 +11,8 @@ human-readable format.
 
 ## Decision
 
-Expose `Dragon.get_position()`, which returns the current `x` and `y`
-coordinates in the exact tuple format `(<x>, <y>)`.
+Expose `Dragon.get_position()`, which returns the current `x`, `y`, and `z`
+coordinates in the exact tuple format `(<x>, <y>, <z>)`.
 
 ```pycon
 >>> from src.dragon import Dragon
@@ -21,10 +21,11 @@ coordinates in the exact tuple format `(<x>, <y>)`.
 >>>
 >>> dragon = Dragon("Wawelski", Position(1, 2))
 >>> dragon.get_position()
-'(1, 2)'
+'(1, 2, 0)'
 ```
 
 ## Consequences
 
 Callers receive a string rather than a tuple because this method is intended
 for presentation. Coordinate attributes remain publicly readable and mutable.
+The addition of z changes the string format for existing consumers.

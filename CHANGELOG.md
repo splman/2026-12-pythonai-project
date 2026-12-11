@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Bound dragon positions to x 0..1920, y 0..1080, and z -100..100;
+  add forward/backward depth movement and display all three coordinates.
+- Preserve depth when calling `set_position(x, y)` without a z argument.
 - Display a random gold drop from 1 to 100 when a dragon dies in the demo.
 - Extract gold-drop generation into the `GoldDropGenerator` class.
 - Display a named death message in the Wawelski demo when the dragon's health

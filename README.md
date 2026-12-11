@@ -27,7 +27,7 @@ The project provides a `Dragon` domain model.
 ## Features
 
 - Create named dragons with random initial health from 50 to 100.
-- Set, retrieve, and move a dragon's position in four directions.
+- Set, retrieve, and move a bounded 3D position in six directions.
 - Deal random damage from 5 to 20 and apply damage to a dragon.
 - Detect when a dragon's health reaches zero, display its death message, and
   show a random gold drop from 1 to 100.
@@ -73,8 +73,8 @@ CI workflows.
 True
 ```
 
-Run the application entry point to create the Wawelski dragon at `(50, 100)`,
-move it to `(10, 20)`, and display both positions:
+Run the application entry point to create the Wawelski dragon at
+`(50, 100, 0)`, move it to `(10, 20, 0)`, and display the complete use case:
 
 ```pycon
 >>> from unittest.mock import patch
@@ -84,12 +84,12 @@ move it to `(10, 20)`, and display both positions:
 >>> with patch("src.dragon.random.randint", side_effect=[75, 12, 42]):
 ...     main()
 Wawelski
-(50, 100)
-(10, 20)
-(0, 40)
-(5, 40)
-(20, 35)
-(20, 40)
+(50, 100, 0)
+(10, 20, 0)
+(0, 40, 0)
+(15, 40, 0)
+(30, 35, 0)
+(30, 40, 0)
 Damage: 12
 Health after 10 damage: 65
 Is dead: False
@@ -171,8 +171,9 @@ Dragons can deal a random integer amount of damage from 5 to 20, inclusive:
 12
 ```
 
-Dragons start at position `(0, 0)` by default, corresponding to the
-top-left corner of the screen. Initial coordinates can also be specified:
+Dragons start at position `(0, 0, 0)` by default, corresponding to the
+top-left corner of the screen at zero depth. Initial coordinates can also be
+specified; omitted coordinates default to zero:
 
 ```pycon
 >>> dragon = Dragon("Wawelski")
@@ -185,18 +186,19 @@ top-left corner of the screen. Initial coordinates can also be specified:
 >>> (dragon.x, dragon.y)
 (50, 100)
 >>> dragon.get_position()
-'(50, 100)'
+'(50, 100, 0)'
 ```
 
-Set both coordinates at once with `set_position`:
+Set x and y with `set_position`; omit z to preserve its current value:
 
 ```pycon
 >>> dragon.set_position(10, 20)
 >>> dragon.get_position()
-'(10, 20)'
+'(10, 20, 0)'
 ```
 
-Move the dragon in any of the four directions:
+Move the dragon in any of six directions. Forward increases z and backward
+decreases z:
 
 ```pycon
 >>> dragon = Dragon("Wawelski", Position(10, 20))
@@ -206,18 +208,29 @@ Move the dragon in any of the four directions:
 >>> dragon.move_up(5)
 >>> dragon.move_left(10)
 >>> dragon.move_down(20)
+>>> dragon.move_forward(10)
+>>> dragon.move_backward(5)
 >>> dragon.get_position()
-'(15, 35)'
+'(15, 35, 5)'
 ```
 
-The dragon owns a `Position` object. The existing `x` and `y` attributes
-remain available and stay synchronized with that object:
+The x, y and z coordinates are limited to 0..1920, 0..1080 and -100..100
+respectively. Construction, setting, and each movement clamp to the nearest
+boundary. Direct assignments through either the dragon or its `Position` are
+also clamped and remain synchronized:
 
 ```pycon
 >>> dragon.position.x = 1
 >>> dragon.y = 2
+>>> dragon.z = 150
 >>> dragon.get_position()
-'(1, 2)'
+'(1, 2, 100)'
+>>> dragon.set_position(10, 20)
+>>> dragon.get_position()
+'(10, 20, 100)'
+>>> dragon.set_position(10, 20, -150)
+>>> dragon.get_position()
+'(10, 20, -100)'
 ```
 
 Creating a dragon without a name raises an error:
