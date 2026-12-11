@@ -3,6 +3,7 @@ name: Planner
 description: Analyzes software tasks, creates implementation plans, and coordinates implementation.
 tools: ['file_search', 'read_file', 'run_subagent']
 models: ['Claude Opus 5.5']
+
 ---
 
 # Planner Agent

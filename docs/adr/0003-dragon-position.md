@@ -25,7 +25,7 @@ every assignment, including movement.
 >>> (dragon.x, dragon.y, dragon.z)
 (50, 100, 0)
 >>> dragon.move_left(100)
->>> dragon.move_forward(150)
+>>> dragon.move_forward(250)
 >>> dragon.get_position()
 '(0, 100, 100)'
 ```

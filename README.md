@@ -74,7 +74,8 @@ True
 ```
 
 Run the application entry point to create the Wawelski dragon at
-`(50, 100, 0)`, move it to `(10, 20, 0)`, and display the complete use case:
+`(50, 100, 0)`, demonstrate the missing-name error, move it in three
+dimensions (including flight and a dive), and display the complete use case:
 
 ```pycon
 >>> from unittest.mock import patch
@@ -84,12 +85,15 @@ Run the application entry point to create the Wawelski dragon at
 >>> with patch("src.dragon.random.randint", side_effect=[75, 12, 42]):
 ...     main()
 Wawelski
+Missing-name example: Dragon name is required
 (50, 100, 0)
 (10, 20, 0)
 (0, 40, 0)
 (15, 40, 0)
 (30, 35, 0)
 (30, 40, 0)
+Flight: (30, 40, 10)
+Dive: (30, 40, -5)
 Damage: 12
 Health after 10 damage: 65
 Is dead: False
@@ -222,13 +226,13 @@ also clamped and remain synchronized:
 ```pycon
 >>> dragon.position.x = 1
 >>> dragon.y = 2
->>> dragon.z = 150
+>>> dragon.z = 250
 >>> dragon.get_position()
 '(1, 2, 100)'
 >>> dragon.set_position(10, 20)
 >>> dragon.get_position()
 '(10, 20, 100)'
->>> dragon.set_position(10, 20, -150)
+>>> dragon.set_position(10, 20, -250)
 >>> dragon.get_position()
 '(10, 20, -100)'
 ```

@@ -2,6 +2,7 @@
 name: Developer
 description: Implements planned software changes and coordinates testing and review.
 tools: ['file_search', 'create_file', 'read_file', 'replace_string_in_file', 'insert_edit_into_file', 'run_in_terminal', 'get_terminal_output', 'run_subagent']
+models: ['Claude Opus 5.5']
 ---
 
 # Developer Agent

@@ -16,6 +16,16 @@ class PositionTestCase(unittest.TestCase):
         self.assertEqual((position.x, position.y, position.z), (1.5, 2, -3))
         self.assertEqual(str(position), "(1.5, 2, -3)")
 
+    def test_depth_edges_on_creation_and_assignment(self):
+        for value, expected in (
+            (-101, -100), (-100, -100), (100, 100), (101, 100)
+        ):
+            with self.subTest(value=value):
+                self.assertEqual(Position(z=value).z, expected)
+                position = Position()
+                position.z = value
+                self.assertEqual(position.z, expected)
+
     @given(
         x=st.floats(allow_nan=False, allow_infinity=False),
         y=st.floats(allow_nan=False, allow_infinity=False),

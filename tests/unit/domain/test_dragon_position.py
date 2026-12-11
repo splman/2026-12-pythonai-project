@@ -72,7 +72,7 @@ class DragonSetPositionTestCase(unittest.TestCase):
         dragon = Dragon("Wawelski", Position(1, 2, 30))
         dragon.set_position(10, 20)
         self.assertEqual(dragon.get_position(), "(10, 20, 30)")
-        dragon.set_position(10, 20, -200)
+        dragon.set_position(10, 20, -250)
         self.assertEqual(dragon.get_position(), "(10, 20, -100)")
 
     @given(x=st.integers(), y=st.integers(), z=st.integers())
@@ -121,11 +121,11 @@ class DragonMovementTestCase(unittest.TestCase):
         dragon = Dragon("Wawelski", Position(10, 20, 0))
         dragon.move_left(100)
         dragon.move_up(100)
-        dragon.move_backward(200)
+        dragon.move_backward(250)
         self.assertEqual((dragon.x, dragon.y, dragon.z), (0, 0, -100))
         dragon.move_right(3000)
         dragon.move_down(3000)
-        dragon.move_forward(300)
+        dragon.move_forward(500)
         self.assertEqual((dragon.x, dragon.y, dragon.z), (1920, 1080, 100))
 
     def test_move_right_updates_only_x(self):
@@ -197,7 +197,8 @@ class DragonMovementTestCase(unittest.TestCase):
                 min(1920, max(0, min(1920, max(0, 10 + right)) - left)),
                 min(1080, max(0, min(1080, max(0, 20 + down)) - up)),
                 min(
-                    100, max(-100, min(100, max(-100, forward)) - backward)
+                    100,
+                    max(-100, min(100, max(-100, forward)) - backward),
                 ),
             ),
         )

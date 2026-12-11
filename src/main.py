@@ -19,12 +19,15 @@ def main() -> int:
         ... ):
         ...     main()
         Wawelski
+        Missing-name example: Dragon name is required
         (50, 100, 0)
         (10, 20, 0)
         (0, 40, 0)
         (15, 40, 0)
         (30, 35, 0)
         (30, 40, 0)
+        Flight: (30, 40, 10)
+        Dive: (30, 40, -5)
         Damage: 12
         Health after 10 damage: 65
         Is dead: False
@@ -43,6 +46,10 @@ def main() -> int:
     dragon = Dragon("Wawelski", Position(50, 100))
     death_message_displayed = False
     print(dragon.name)
+    try:
+        Dragon()
+    except ValueError as error:
+        print(f"Missing-name example: {error}")
     print(dragon.get_position())
     dragon.set_position(10, 20)
     print(dragon.get_position())
@@ -57,6 +64,10 @@ def main() -> int:
     print(dragon.get_position())
     dragon.move_down(5)
     print(dragon.get_position())
+    dragon.move_forward(10)
+    print(f"Flight: {dragon.get_position()}")
+    dragon.move_backward(15)
+    print(f"Dive: {dragon.get_position()}")
     print(f"Damage: {dragon.deal_damage()}")
     for damage in (10, 20, 30, 40, 50):
         dragon.take_damage(damage)

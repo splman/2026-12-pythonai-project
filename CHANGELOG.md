@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Demonstrate missing-name validation, flight, and diving in the Wawelski demo.
 - Bound dragon positions to x 0..1920, y 0..1080, and z -100..100;
   add forward/backward depth movement and display all three coordinates.
 - Preserve depth when calling `set_position(x, y)` without a z argument.
