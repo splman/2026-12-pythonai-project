@@ -5,6 +5,8 @@ Smok w trakcie gry może poruszać się w osi y w przedziale od 0 do 1080
 
 Smok w trakcie gry może poruszać się w osi z w przedziale od -100 do +100
 
+Smok w trakcie gry może poruszać się w osi z w 
+
 ##Use Case
 Stwórz smoka o nazwie "Wawelski"
 
