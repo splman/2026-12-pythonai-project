@@ -29,6 +29,8 @@ The project provides a `Dragon` domain model.
 - Create named dragons with random initial health from 50 to 100.
 - Set, retrieve, and move a bounded 3D position in six directions.
 - Deal random damage from 5 to 20 and apply damage to a dragon.
+- Dead dragons cannot deal damage, take damage, or move; see
+  `docs/dragon-death.md`.
 - Detect when a dragon's health reaches zero, display its death message, and
   show a random gold drop from 1 to 100.
 - Show `img/dragon/alive.png` while a dragon lives and `img/dragon/dead.png`

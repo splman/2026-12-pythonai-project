@@ -19,6 +19,24 @@ True
 Damage taken through `take_damage` is clamped at zero, so a dragon cannot
 reach negative health through normal damage handling.
 
+A dead dragon cannot deal damage, take damage, or move:
+
+```pycon
+>>> from src.dragon import Dragon
+>>>
+>>>
+>>> dragon = Dragon("Wawelski")
+>>> dragon.health = 0
+>>> dragon.deal_damage()
+0
+>>> dragon.take_damage(10)
+>>> dragon.health
+0
+>>> dragon.move_right(10)
+>>> dragon.get_position()
+'(0, 0, 0)'
+```
+
 The demo displays a message and a random gold drop from 1 to 100 when the
 dragon reaches zero health:
 

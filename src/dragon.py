@@ -164,7 +164,13 @@ class Dragon:
             >>> dragon.move_right(1)
             >>> dragon.get_position()
             '(11, 20, 0)'
+            >>> dragon.health = 0
+            >>> dragon.move_right(1)
+            >>> dragon.get_position()
+            '(11, 20, 0)'
         """
+        if self.is_dead:
+            return
         self.position.x += distance
 
     def move_left(self, distance: float) -> None:
@@ -179,6 +185,8 @@ class Dragon:
             >>> dragon.get_position()
             '(8, 20, 0)'
         """
+        if self.is_dead:
+            return
         self.position.x -= distance
 
     def move_down(self, distance: float) -> None:
@@ -193,6 +201,8 @@ class Dragon:
             >>> dragon.get_position()
             '(10, 23, 0)'
         """
+        if self.is_dead:
+            return
         self.position.y += distance
 
     def move_up(self, distance: float) -> None:
@@ -207,6 +217,8 @@ class Dragon:
             >>> dragon.get_position()
             '(10, 16, 0)'
         """
+        if self.is_dead:
+            return
         self.position.y -= distance
 
     def move_forward(self, distance: float) -> None:
@@ -217,6 +229,8 @@ class Dragon:
         >>> dragon.z
         10
         """
+        if self.is_dead:
+            return
         self.position.z += distance
 
     def move_backward(self, distance: float) -> None:
@@ -227,6 +241,8 @@ class Dragon:
         >>> dragon.z
         -10
         """
+        if self.is_dead:
+            return
         self.position.z -= distance
 
     def deal_damage(self) -> int:
@@ -237,7 +253,13 @@ class Dragon:
             >>> with patch("src.dragon.random.randint", side_effect=[75, 12]):
             ...     Dragon("Wawelski").deal_damage()
             12
+            >>> dead = Dragon("Wawelski")
+            >>> dead.health = 0
+            >>> dead.deal_damage()
+            0
         """
+        if self.is_dead:
+            return 0
         return random.randint(5, 20)
 
     def take_damage(self, damage: int) -> None:
@@ -253,6 +275,10 @@ class Dragon:
             >>> dragon.take_damage(2)
             >>> dragon.health
             1
+            >>> dragon.health = 0
+            >>> dragon.take_damage(5)
+            >>> dragon.health
+            0
         """
         if damage < 0:
             raise ValueError("Damage cannot be negative")
