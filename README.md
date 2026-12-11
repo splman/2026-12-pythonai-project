@@ -33,6 +33,8 @@ The project provides a `Dragon` domain model.
   show a random gold drop from 1 to 100.
 - Show `img/dragon/alive.png` while a dragon lives and `img/dragon/dead.png`
   once it dies via `Dragon.texture`.
+- Report health as `Full Health`, `Injured`, `Badly Wounded`, `Near Death`,
+  or `Dead` via `Dragon.status`.
 
 ## Behaviour
 

@@ -271,6 +271,40 @@ class Dragon:
         return self.health <= 0
 
     @property
+    def status(self) -> str:
+        """Return the status matching the dragon's health percentage.
+
+        Health points map directly to percentages (maximum health is 100).
+
+        Example:
+            >>> dragon = Dragon("Wawelski")
+            >>> dragon.health = 100
+            >>> dragon.status
+            'Full Health'
+            >>> dragon.health = 75
+            >>> dragon.status
+            'Injured'
+            >>> dragon.health = 25
+            >>> dragon.status
+            'Badly Wounded'
+            >>> dragon.health = 1
+            >>> dragon.status
+            'Near Death'
+            >>> dragon.health = 0
+            >>> dragon.status
+            'Dead'
+        """
+        if self.health >= 100:
+            return "Full Health"
+        if self.health >= 75:
+            return "Injured"
+        if self.health >= 25:
+            return "Badly Wounded"
+        if self.health >= 1:
+            return "Near Death"
+        return "Dead"
+
+    @property
     def texture(self) -> str:
         """Return the texture path matching the dragon's life state.
 
