@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added `Dragon.status`, returning `Full Health`, `Injured`, `Badly Wounded`,
+  `Near Death`, or `Dead` based on health percentage.
+
 - Added `Dragon.texture`, returning `img/dragon/alive.png` or
   `img/dragon/dead.png` depending on health.
 - Demonstrate missing-name validation, flight, and diving in the Wawelski demo.
