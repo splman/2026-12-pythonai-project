@@ -31,6 +31,8 @@ The project provides a `Dragon` domain model.
 - Deal random damage from 5 to 20 and apply damage to a dragon.
 - Detect when a dragon's health reaches zero, display its death message, and
   show a random gold drop from 1 to 100.
+- Show `img/dragon/alive.png` while a dragon lives and `img/dragon/dead.png`
+  once it dies via `Dragon.texture`.
 
 ## Behaviour
 

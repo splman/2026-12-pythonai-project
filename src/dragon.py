@@ -269,3 +269,19 @@ class Dragon:
             True
         """
         return self.health <= 0
+
+    @property
+    def texture(self) -> str:
+        """Return the texture path matching the dragon's life state.
+
+        Example:
+            >>> dragon = Dragon("Wawelski")
+            >>> dragon.texture
+            'img/dragon/alive.png'
+            >>> dragon.health = 0
+            >>> dragon.texture
+            'img/dragon/dead.png'
+        """
+        if self.is_dead:
+            return "img/dragon/dead.png"
+        return "img/dragon/alive.png"
