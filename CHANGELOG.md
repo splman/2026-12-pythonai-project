@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added the `Hero` class ("Alice") and the turn-based `fight` between a
+  dragon and a hero.
+
 - Added `Dragon.status`, returning `Full Health`, `Injured`, `Badly Wounded`,
   `Near Death`, or `Dead` based on health percentage.
 
